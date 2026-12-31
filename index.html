@@ -418,6 +418,7 @@
         <span class="badge" id="honbaLabel">供託: 0 / 本場: 0</span>
       </div>
       <div class="status-group">
+        <button class="btn" id="autoWinBtn" type="button">自動和了 ON</button>
         <button class="btn" id="soundBtn" type="button">♪ ON</button>
         <button class="btn btn-primary" id="newGameBtn" type="button">新規対局</button>
       </div>
@@ -482,7 +483,7 @@
       <div class="yaku-list">
         ・和了判定は副露数に応じた手牌枚数（14 - 副露数×3）を厳密検証<br />
         ・天和は「親・鳴きなし・第1巡ツモ・未打牌」の条件を満たす場合のみ成立<br />
-        ・鳴き牌（ポン／チー／カン）は横向き表示
+        ・リーチ後は自動でツモ・ツモ切り・和了（トップバーで自動和了ON/OFF切替可）
       </div>
       <button class="btn btn-primary" id="startBtn" type="button" style="font-size:16px;padding:10px 26px;">
         対局開始（半荘）
@@ -520,6 +521,8 @@
         lastDiscard: null,
         claimOptions: null,
         soundOn: true,
+        autoWinOnRiichi: true,
+        roundSeq: 0,
         logs: []
       };
 
@@ -895,7 +898,7 @@
             b.onclick = () => declareRiichi("p");
             bar.appendChild(b);
           }
-          if (state.selectedIdx >= 0) {
+          if (!state.riichi.p && state.selectedIdx >= 0) {
             const b = document.createElement("button");
             b.className = "btn";
             b.textContent = "打牌";
@@ -924,8 +927,7 @@
             opt.chi.forEach((pair, i) => {
               const b = document.createElement("button");
               b.className = "btn btn-gold";
-              const label = opt.chi.length > 1 ? `チー(${i + 1})` : "チー";
-              b.textContent = label;
+              b.textContent = opt.chi.length > 1 ? `チー(${i + 1})` : "チー";
               b.onclick = () => doChi("p", opt.tile, pair);
               bar.appendChild(b);
             });
@@ -941,7 +943,6 @@
           passBtn.className = "btn";
           passBtn.textContent = "スルー";
           passBtn.onclick = () => {
-            // 重要: 鳴き判定用に混ぜていた相手の捨て牌を必ず元に戻す
             restoreHandBeforeClaim("p");
             state.claimOptions = null;
             if (state.wall.length === 0) {
@@ -955,11 +956,7 @@
       }
 
       function onPlayerTileClick(idx) {
-        if (state.phase !== "discard" || state.turn !== "p") return;
-        if (state.riichi.p) {
-          discardTile("p", idx, false);
-          return;
-        }
+        if (state.phase !== "discard" || state.turn !== "p" || state.riichi.p) return;
         if (state.selectedIdx === idx) {
           discardTile("p", idx, false);
         } else {
@@ -999,6 +996,14 @@
           const baseHand = [...state.hands.p];
           const testHand = [...baseHand, tile];
           const ron = scoreHandWithCandidate("p", testHand, false, tile);
+
+          // リーチ中かつ自動和了ONなら自動でロン和了
+          if (state.riichi.p && ron && state.autoWinOnRiichi) {
+            state.hands.p = testHand;
+            doWin("p", "c", false, ron);
+            return;
+          }
+
           const pon = !state.riichi.p && canPon(baseHand, tile);
           const chi = !state.riichi.p && who === "c" ? canChi(baseHand, tile) : [];
           const kan = !state.riichi.p && canMinkan(baseHand, tile);
@@ -1126,6 +1131,7 @@
         }
         state.claimOptions = null;
         state.phase = "over";
+        state.roundSeq += 1;
         if (state.riichi[winner]) state.uraRevealed = true;
         playSE("win");
         showCutin(isTsumo ? "ツモ！" : "ロン！");
@@ -1170,6 +1176,7 @@
       function endRound(title, reason) {
         state.claimOptions = null;
         state.phase = "over";
+        state.roundSeq += 1;
         state.honba += 1;
         const modal = document.getElementById("modal");
         const card = document.getElementById("modalCard");
@@ -1219,6 +1226,7 @@
       function startTurn(who) {
         state.turn = who;
         state.phase = "discard";
+        const seqAtStart = state.roundSeq;
         const tile = state.wall.pop();
         if (tile === undefined) {
           endRound("流局", "山牌がなくなりました。");
@@ -1229,8 +1237,25 @@
         state.selectedIdx = -1;
         render();
 
+        // プレイヤーがリーチ中の場合：自動ツモ和了 または 自動ツモ切り
+        if (who === "p" && state.riichi.p) {
+          const win = scoreHand("p", true, tile);
+          setTimeout(() => {
+            if (state.roundSeq !== seqAtStart) return;
+            if (state.phase !== "discard" || state.turn !== "p" || !state.riichi.p) return;
+            if (win && state.autoWinOnRiichi) {
+              doWin("p", "c", true, win);
+              return;
+            }
+            const idx = state.hands.p.lastIndexOf(tile);
+            discardTile("p", idx >= 0 ? idx : state.hands.p.length - 1, false);
+          }, 420);
+          return;
+        }
+
         if (who === "c") {
           setTimeout(() => {
+            if (state.roundSeq !== seqAtStart) return;
             if (state.phase !== "discard" || state.turn !== "c") return;
             const win = scoreHand("c", true, tile);
             if (win) {
@@ -1259,6 +1284,7 @@
       }
 
       function initRound() {
+        state.roundSeq += 1;
         const deck = [];
         for (let t = 0; t < 34; t++) {
           for (let k = 0; k < 4; k++) deck.push(t);
@@ -1298,6 +1324,10 @@
 
       document.getElementById("startBtn").addEventListener("click", startMatch);
       document.getElementById("newGameBtn").addEventListener("click", startMatch);
+      document.getElementById("autoWinBtn").addEventListener("click", (e) => {
+        state.autoWinOnRiichi = !state.autoWinOnRiichi;
+        e.currentTarget.textContent = state.autoWinOnRiichi ? "自動和了 ON" : "自動和了 OFF";
+      });
       document.getElementById("soundBtn").addEventListener("click", (e) => {
         state.soundOn = !state.soundOn;
         e.currentTarget.textContent = state.soundOn ? "♪ ON" : "♪ OFF";
