@@ -20,6 +20,10 @@
       --tile-bg: #fbf8ef;
       --tile-shadow: #8c826b;
       --text: #f4f4ee;
+      --hand-tile-w: 40px;
+      --hand-tile-h: 56px;
+      --hand-gap: 3px;
+      --drawn-gap: 8px;
     }
 
     * {
@@ -101,6 +105,7 @@
       gap: 3px;
       flex-shrink: 0;
       min-width: 0;
+      width: 100%;
     }
 
     .zone-label {
@@ -110,6 +115,8 @@
       font-size: 11px;
       font-weight: 700;
       color: #d7f5e5;
+      min-width: 0;
+      flex: 1;
     }
 
     .riichi-stick {
@@ -120,6 +127,7 @@
       border-radius: 2px;
       background: #fff;
       position: relative;
+      flex-shrink: 0;
     }
 
     .riichi-stick::after {
@@ -204,7 +212,7 @@
       justify-content: center;
       flex-wrap: nowrap;
       overflow: hidden;
-      gap: 3px;
+      gap: var(--hand-gap);
       min-height: 54px;
       padding-top: 8px;
       width: 100%;
@@ -216,6 +224,7 @@
       gap: 2px;
       flex-wrap: wrap;
       overflow: visible;
+      justify-content: flex-start;
     }
 
     .cpu-area .tile.back {
@@ -257,6 +266,7 @@
       justify-content: flex-end;
       flex-wrap: wrap;
       gap: 5px;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -302,6 +312,11 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
+    .player-area .hand-row .tile {
+      width: var(--hand-tile-w);
+      height: var(--hand-tile-h);
+    }
+
     .tile.suit-man { background: linear-gradient(180deg, #fffaf6 0%, #ffe9e2 100%); }
     .tile.suit-pin { background: linear-gradient(180deg, #f7fbff 0%, #e4effe 100%); }
     .tile.suit-sou { background: linear-gradient(180deg, #f7fff9 0%, #e2f6e8 100%); }
@@ -338,12 +353,12 @@
     }
 
     .tile.drawn-gap {
-      margin-left: 8px;
+      margin-left: var(--drawn-gap);
       box-shadow: 0 0 0 1.5px rgba(245, 200, 66, 0.55);
     }
 
     .tile.selected {
-      transform: translateY(-8px);
+      transform: translateY(-7px);
       border-color: var(--gold);
       box-shadow: 0 0 0 2px var(--gold), 0 6px 10px rgba(0, 0, 0, 0.45);
     }
@@ -354,7 +369,7 @@
     }
 
     .tile.chi-picked {
-      transform: translateY(-8px);
+      transform: translateY(-7px);
       border-color: var(--gold);
       box-shadow: 0 0 0 3px var(--gold), 0 6px 10px rgba(0, 0, 0, 0.5);
     }
@@ -546,16 +561,16 @@
 
     /* 一般の横画面（PC・タブレットなど） */
     @media (orientation: landscape) {
-      .player-area .hand-row { min-height: 76px; gap: 3px; }
-      .player-area .tile {
-        width: clamp(32px, calc((100vw - 88px) / 14.6), 54px);
-        height: 68px;
-        border-bottom-width: 4px;
+      :root {
+        --hand-tile-w: 50px;
+        --hand-tile-h: 68px;
+        --hand-gap: 3px;
+        --drawn-gap: 7px;
       }
-      .player-area .tile.drawn-gap { margin-left: 7px; }
-      .player-area .tile .man-kanji { font-size: 23px; }
+      .player-area .hand-row { min-height: 76px; }
+      .player-area .tile .man-kanji { font-size: 22px; }
       .player-area .tile .man-tag { font-size: 11px; }
-      .player-area .tile .honor-char { font-size: 28px; }
+      .player-area .tile .honor-char { font-size: 27px; }
       .player-area .melds-row .tile { width: 36px; height: 50px; }
       .player-area .melds-row .tile .man-kanji { font-size: 18px; }
       .player-area .melds-row .tile .honor-char { font-size: 21px; }
@@ -564,8 +579,14 @@
       .cpu-area .tile.back { width: 18px; height: 26px; }
     }
 
-    /* スマホ横画面：牌が切れず1画面にぴったり収める */
+    /* スマホ横画面 */
     @media (orientation: landscape) and (max-height: 520px) {
+      :root {
+        --hand-tile-w: 42px;
+        --hand-tile-h: 54px;
+        --hand-gap: 2px;
+        --drawn-gap: 5px;
+      }
       .topbar { padding: 2px 6px; font-size: 10px; gap: 4px; }
       .badge { padding: 1px 5px; font-size: 10px; }
       .btn { padding: 2px 6px; font-size: 10px; }
@@ -581,18 +602,8 @@
       .river-box .tile.sm { width: 23px; height: 32px; }
       .river-box .tile.horiz.sm { width: 32px; height: 23px; }
       .player-bottom { gap: 4px; }
-      .player-area .hand-row {
-        min-height: 62px;
-        padding-top: 7px;
-        gap: 2px;
-      }
-      .player-area .tile {
-        width: clamp(26px, calc((100vw - 44px) / 14.8), 48px);
-        height: 54px;
-        border-bottom-width: 3px;
-        border-radius: 4px;
-      }
-      .player-area .tile.drawn-gap { margin-left: 5px; }
+      .player-area .hand-row { min-height: 62px; padding-top: 7px; }
+      .player-area .tile { border-bottom-width: 3px; border-radius: 4px; }
       .player-area .tile .man-kanji { font-size: 18px; }
       .player-area .tile .man-tag { font-size: 9px; }
       .player-area .tile .honor-char { font-size: 22px; }
@@ -625,7 +636,7 @@
       .action-bar { justify-content: flex-start; gap: 6px; }
       .action-bar .btn { padding: 6px 12px; font-size: 13px; }
       .player-area .hand-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px 4px; overflow: visible; min-height: auto; padding-top: 6px; }
-      .player-area .tile { width: 100%; height: 54px; border-bottom-width: 3.5px; border-radius: 6px; }
+      .player-area .hand-row .tile { width: 100%; height: 54px; border-bottom-width: 3.5px; border-radius: 6px; }
       .player-area .tile.drawn-gap { margin-left: 0; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245, 200, 66, 0.85); }
       .player-area .tile .man-kanji { font-size: 20px; }
       .player-area .tile .man-tag { font-size: 10px; }
@@ -853,7 +864,7 @@
         3: [[27, 25, 14, "#0f46ad"], [50, 50, 14, "#c41b1b"], [73, 75, 14, "#0f6b2f"]],
         4: [[28, 28, 15, "#0f46ad"], [72, 28, 15, "#0f6b2f"], [28, 72, 15, "#0f6b2f"], [72, 72, 15, "#0f46ad"]],
         5: [[28, 26, 13, "#0f46ad"], [72, 26, 13, "#0f6b2f"], [50, 50, 13, "#c41b1b"], [28, 74, 13, "#0f6b2f"], [72, 74, 13, "#0f46ad"]],
-        6: [[28, 24, 12, "#0f6b2f"], [72, 24, 12, "#0f6b2f"], [28, 50, 12, "#c41b1b"], [72, 50, 12, "#c41b1b"], [28, 76, 12, "#0f6b2f"], [72, 76, 12, "#0f46ad"]],
+        6: [[28, 24, 12, "#0f6b2f"], [72, 24, 12, "#0f6b2f"], [28, 50, 12, "#c41b1b"], [72, 50, 12, "#c41b1b"], [28, 76, 12, "#0f6b2f"], [72, 76, 12, "#0f6b2f"]],
         7: [[26, 22, 11, "#0f6b2f"], [50, 29, 11, "#0f6b2f"], [74, 36, 11, "#0f6b2f"], [28, 60, 11, "#c41b1b"], [72, 60, 11, "#c41b1b"], [28, 82, 11, "#c41b1b"], [72, 82, 11, "#c41b1b"]],
         8: [[28, 20, 10.5, "#0f46ad"], [72, 20, 10.5, "#0f46ad"], [28, 40, 10.5, "#0f46ad"], [72, 40, 10.5, "#0f46ad"], [28, 60, 10.5, "#0f46ad"], [72, 60, 10.5, "#0f46ad"], [28, 80, 10.5, "#0f46ad"], [72, 80, 10.5, "#0f46ad"]],
         9: [[24, 22, 10.5, "#c41b1b"], [50, 22, 10.5, "#c41b1b"], [76, 22, 10.5, "#c41b1b"], [24, 50, 10.5, "#0f46ad"], [50, 50, 10.5, "#0f46ad"], [76, 50, 10.5, "#0f46ad"], [24, 78, 10.5, "#0f6b2f"], [50, 78, 10.5, "#0f6b2f"], [76, 78, 10.5, "#0f6b2f"]]
@@ -867,7 +878,7 @@
         6: [[24, 14, 28, "#0f6b2f"], [50, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [24, 58, 28, "#c41b1b"], [50, 58, 28, "#c41b1b"], [76, 58, 28, "#c41b1b"]],
         7: [[50, 8, 22, "#c41b1b"], [24, 36, 22, "#0f6b2f"], [50, 36, 22, "#0f6b2f"], [76, 36, 22, "#0f6b2f"], [24, 66, 24, "#0f46ad"], [50, 66, 24, "#0f6b2f"], [76, 66, 24, "#0f46ad"]],
         8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]],
-        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]]
+        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]]
       };
 
       function createPinSvg(n, isRed = false) {
@@ -953,6 +964,36 @@
           div.appendChild(tag);
         }
         return div;
+      }
+
+      function fitPlayerHandRow(tileCount, hasDrawnGap) {
+        const handEl = document.getElementById("playerHand");
+        if (!handEl) return;
+        const isPortraitMobile = window.matchMedia("(orientation: portrait) and (max-width: 650px)").matches;
+        if (isPortraitMobile) {
+          handEl.style.removeProperty("--hand-tile-w");
+          handEl.style.removeProperty("--hand-tile-h");
+          handEl.style.removeProperty("--hand-gap");
+          handEl.style.removeProperty("--drawn-gap");
+          return;
+        }
+        const avail = handEl.clientWidth;
+        if (!avail || tileCount <= 0) return;
+
+        const isCompactLandscape = window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
+        const maxW = isCompactLandscape ? 46 : 54;
+        const minW = 20;
+        const gap = tileCount >= 13 ? (isCompactLandscape ? 2 : 3) : 4;
+        const drawnGap = hasDrawnGap ? (isCompactLandscape ? 5 : 8) : 0;
+        const totalGaps = Math.max(0, tileCount - 1) * gap + drawnGap;
+        const fittedW = Math.max(minW, Math.min(maxW, Math.floor((avail - totalGaps - 2) / tileCount)));
+        const ratio = isCompactLandscape ? 1.28 : 1.36;
+        const fittedH = Math.round(fittedW * ratio);
+
+        handEl.style.setProperty("--hand-tile-w", `${fittedW}px`);
+        handEl.style.setProperty("--hand-tile-h", `${fittedH}px`);
+        handEl.style.setProperty("--hand-gap", `${gap}px`);
+        handEl.style.setProperty("--drawn-gap", `${drawnGap}px`);
       }
 
       function renderMelds(container, melds, isSmall) {
@@ -1042,6 +1083,9 @@
           ? [...state.claimOptions.baseHand].sort((a, b) => a - b)
           : state.hands.p;
 
+        const hasDrawnGap = !state.pendingChi && state.phase === "discard" && state.turn === "p" && state.drawnActive && displayHand.length > 0;
+        fitPlayerHandRow(displayHand.length, hasDrawnGap);
+
         let selectableForChi = null;
         if (state.pendingChi) {
           const pickedVals = state.pendingChi.pickedIndices.map((i) => displayHand[i]);
@@ -1049,7 +1093,7 @@
         }
 
         displayHand.forEach((t, idx) => {
-          const isDrawnLast = !state.pendingChi && state.phase === "discard" && state.turn === "p" && state.drawnActive && idx === displayHand.length - 1;
+          const isDrawnLast = hasDrawnGap && idx === displayHand.length - 1;
           let chiPicked = false;
           let chiCandidate = false;
           let dimmed = false;
@@ -2200,7 +2244,7 @@
         if (meta) {
           const orig = meta.getAttribute("content");
           meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover");
-          setTimeout(() => { meta.setAttribute("content", orig); window.scrollTo(0, 0); updateZoomButtonLabel(); }, 120);
+          setTimeout(() => { meta.setAttribute("content", orig); window.scrollTo(0, 0); updateZoomButtonLabel(); render(); }, 120);
         }
         playSE("select");
         pushLog("表示倍率を100%へリセットしました（端末仕様で戻らない場合はピンチインで調整）");
@@ -2218,6 +2262,13 @@
         state.soundOn = !state.soundOn;
         e.currentTarget.textContent = state.soundOn ? "♪ ON" : "♪ OFF";
       });
+
+      const handleViewportChange = () => {
+        updateZoomButtonLabel();
+        render();
+      };
+      window.addEventListener("resize", handleViewportChange);
+      window.addEventListener("orientationchange", () => setTimeout(handleViewportChange, 120));
 
       if (window.visualViewport) {
         window.visualViewport.addEventListener("resize", updateZoomButtonLabel);
