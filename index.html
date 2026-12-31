@@ -140,6 +140,45 @@
       background: var(--red);
     }
 
+    .wait-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border: 1px solid rgba(245, 200, 66, 0.7);
+      border-radius: 4px;
+      background: rgba(10, 22, 17, 0.88);
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .wait-bar.auto-mode {
+      border-color: #fde047;
+      background: rgba(153, 27, 27, 0.78);
+      color: #fff7cc;
+      box-shadow: 0 0 8px rgba(245, 200, 66, 0.35);
+    }
+
+    .wait-tiles {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .wait-bar .tile.sm {
+      width: 18px;
+      height: 25px;
+      border-bottom-width: 2px;
+      border-radius: 3px;
+    }
+
+    .wait-bar .tile.sm .man-kanji { font-size: 10px; }
+    .wait-bar .tile.sm .man-tag { font-size: 6px; }
+    .wait-bar .tile.sm .honor-char { font-size: 12px; }
+    .wait-bar .tile.sm .aka-tag { display: none; }
+
     .center-area {
       flex: 1;
       min-height: 0;
@@ -381,9 +420,9 @@
     .tile.dimmed { opacity: 0.42; }
     .tile.target-claim { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
     .tile.win-tile {
-      transform: translateY(-6px);
+      transform: translateY(-4px);
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px var(--gold), 0 0 14px rgba(245, 200, 66, 0.85);
+      box-shadow: 0 0 0 2.5px var(--gold), 0 0 12px rgba(245, 200, 66, 0.85);
     }
 
     .tile svg.pip-svg { width: 92%; height: 92%; display: block; }
@@ -604,6 +643,7 @@
       .river-box .tile.sm { width: 23px; height: 32px; }
       .river-box .tile.horiz.sm { width: 32px; height: 23px; }
       .player-bottom { gap: 4px; }
+      .wait-bar .tile.sm { width: 15px; height: 21px; }
       .player-area .hand-row { min-height: 62px; padding-top: 7px; }
       .player-area .tile { border-bottom-width: 3px; border-radius: 4px; }
       .player-area .tile .man-kanji { font-size: 18px; }
@@ -708,6 +748,10 @@
           <div class="zone-label">
             <span>YOU</span>
             <span id="playerRiichiStick" style="display:none;" class="riichi-stick"></span>
+            <div class="wait-bar" id="waitBar" style="display:none;">
+              <span id="waitLabel">待ち</span>
+              <span class="wait-tiles" id="waitTiles"></span>
+            </div>
             <div class="melds-row" id="playerMelds"></div>
           </div>
           <div class="action-bar" id="actionBar"></div>
@@ -1071,6 +1115,69 @@
         return set;
       }
 
+      function getPlayerWaitDisplay() {
+        if (state.phase === "idle" || state.phase === "over") return { show: false };
+        const melds = state.melds.p;
+        const meldsCount = melds.length;
+        const expected13 = 14 - meldsCount * 3 - 1;
+        const isAutoRiichi = state.riichi.p && !state.pendingRiichiDiscard;
+
+        let waits = [];
+        let label = "待ち";
+
+        if (state.phase === "claim" && state.claimOptions) {
+          waits = getWaits(state.claimOptions.baseHand, meldsCount, melds);
+        } else if (state.phase === "discard" && state.turn === "p") {
+          const combined = getPlayerCombinedTiles();
+          if (combined.length === expected13) {
+            waits = getWaits(combined, meldsCount, melds);
+          } else if (combined.length === expected13 + 1) {
+            const set = new Set();
+            combined.forEach((_, idx) => {
+              const nextHand = combined.filter((__, i) => i !== idx);
+              getWaits(nextHand, meldsCount, melds).forEach((w) => set.add(w));
+            });
+            waits = [...set].sort((a, b) => a - b);
+            label = "聴牌候補";
+          }
+        } else {
+          if (state.hands.p.length === expected13) {
+            waits = getWaits(state.hands.p, meldsCount, melds);
+          }
+        }
+
+        if (!waits.length) return { show: false };
+        const winningNow = state.phase === "discard" && state.turn === "p" && typeof state.drawnTile === "number" && waits.includes(state.drawnTile);
+        return {
+          show: true,
+          autoMode: isAutoRiichi,
+          label: isAutoRiichi ? "自動/当たり" : label,
+          waits,
+          highlightTile: winningNow ? state.drawnTile : (state.phase === "claim" && state.claimOptions ? state.claimOptions.tile : -1)
+        };
+      }
+
+      function renderWaitBar() {
+        const bar = document.getElementById("waitBar");
+        const labelEl = document.getElementById("waitLabel");
+        const tilesEl = document.getElementById("waitTiles");
+        if (!bar || !labelEl || !tilesEl) return;
+
+        const info = getPlayerWaitDisplay();
+        if (!info.show) {
+          bar.style.display = "none";
+          tilesEl.innerHTML = "";
+          return;
+        }
+        bar.style.display = "inline-flex";
+        bar.classList.toggle("auto-mode", Boolean(info.autoMode));
+        labelEl.textContent = info.label;
+        tilesEl.innerHTML = "";
+        info.waits.forEach((t) => {
+          tilesEl.appendChild(renderTile(t, { sm: true, winTile: t === info.highlightTile }));
+        });
+      }
+
       function render() {
         const rounds = getRounds();
         document.getElementById("roundLabel").textContent = `${getModeLabel()} ${rounds[state.roundIdx] || "終局"}`;
@@ -1080,6 +1187,7 @@
 
         document.getElementById("cpuRiichiStick").style.display = state.riichi.c ? "inline-block" : "none";
         document.getElementById("playerRiichiStick").style.display = state.riichi.p ? "inline-block" : "none";
+        renderWaitBar();
 
         const cpuHandEl = document.getElementById("cpuHand");
         cpuHandEl.innerHTML = "";
