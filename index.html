@@ -31,7 +31,8 @@
 
     html, body {
       margin: 0;
-      min-height: 100%;
+      width: 100%;
+      height: 100%;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
       background: var(--bg);
@@ -41,7 +42,9 @@
 
     .app {
       width: 100%;
-      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -64,7 +67,7 @@
     .status-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -74,17 +77,19 @@
       border-radius: 3px;
       background: #0d121a;
       color: var(--gold);
+      white-space: nowrap;
     }
 
     .table-wrap {
       flex: 1;
       min-height: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 4px;
       margin: 4px 6px;
-      padding: 6px 10px;
+      padding: 5px 8px;
       border: 3px solid var(--border);
       border-radius: 8px;
       background: linear-gradient(180deg, var(--table) 0%, var(--table-dark) 100%);
@@ -94,7 +99,8 @@
     .cpu-area, .player-area {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+      flex-shrink: 0;
     }
 
     .zone-label {
@@ -129,16 +135,18 @@
     .center-area {
       flex: 1;
       min-height: 0;
+      overflow: hidden;
       display: grid;
-      grid-template-columns: 164px 1fr 148px;
-      gap: 8px;
-      align-items: center;
+      grid-template-columns: 156px 1fr 144px;
+      gap: 6px;
+      align-items: stretch;
     }
 
     .dora-box, .log-box {
       height: 100%;
+      min-height: 0;
       overflow-y: auto;
-      padding: 6px;
+      padding: 5px 6px;
       border: 2px solid #96c7ad;
       border-radius: 6px;
       background: rgba(6, 26, 17, 0.85);
@@ -154,12 +162,13 @@
 
     .river-box {
       height: 100%;
+      min-height: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 5px;
-      padding: 5px 7px;
+      gap: 4px;
+      padding: 4px 6px;
       border: 1px solid rgba(216, 212, 200, 0.45);
       border-radius: 6px;
       background: rgba(5, 22, 14, 0.72);
@@ -186,19 +195,19 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       gap: 3px;
-      min-height: 58px;
+      min-height: 54px;
     }
 
     .cpu-area .hand-row {
-      min-height: 26px;
+      min-height: 22px;
       gap: 2px;
       flex-wrap: wrap;
       overflow-x: visible;
     }
 
     .cpu-area .tile.back {
-      width: 15px;
-      height: 22px;
+      width: 14px;
+      height: 20px;
       border-width: 1px;
       border-bottom-width: 2px;
       border-radius: 2px;
@@ -216,7 +225,7 @@
       display: flex;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .meld-group {
@@ -237,14 +246,15 @@
     }
 
     .btn {
-      padding: 4px 9px;
+      padding: 4px 8px;
       border: 2px solid var(--border);
       border-radius: 4px;
       background: #263248;
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn:active { transform: translateY(1px); }
@@ -258,8 +268,8 @@
     }
 
     .tile {
-      width: 40px;
-      height: 56px;
+      width: 38px;
+      height: 52px;
       flex-shrink: 0;
       display: inline-flex;
       flex-direction: column;
@@ -267,7 +277,7 @@
       justify-content: center;
       gap: 1px;
       border: 1.5px solid #1b1f27;
-      border-bottom: 4px solid var(--tile-shadow);
+      border-bottom: 3.5px solid var(--tile-shadow);
       border-radius: 5px;
       background: var(--tile-bg);
       color: #111;
@@ -282,9 +292,9 @@
     .tile.suit-sou { background: linear-gradient(180deg, #f7fff9 0%, #e2f6e8 100%); }
     .tile.suit-hon { background: linear-gradient(180deg, #fffdf5 0%, #f5edd4 100%); }
 
-    .tile.sm { width: 29px; height: 42px; border-bottom-width: 2.5px; border-radius: 4px; }
-    .tile.horiz { width: 56px; height: 40px; border-bottom-width: 3px; flex-direction: row; gap: 2px; }
-    .tile.horiz.sm { width: 42px; height: 29px; border-bottom-width: 2px; gap: 1px; }
+    .tile.sm { width: 27px; height: 38px; border-bottom-width: 2.5px; border-radius: 4px; }
+    .tile.horiz { width: 52px; height: 38px; border-bottom-width: 3px; flex-direction: row; gap: 2px; }
+    .tile.horiz.sm { width: 38px; height: 27px; border-bottom-width: 2px; gap: 1px; }
 
     .tile.back {
       border-color: var(--border);
@@ -294,12 +304,12 @@
     }
 
     .tile.drawn-gap {
-      margin-left: 12px;
+      margin-left: 10px;
       box-shadow: 0 0 0 1.5px rgba(245, 200, 66, 0.55);
     }
 
     .tile.selected {
-      transform: translateY(-10px);
+      transform: translateY(-8px);
       border-color: var(--gold);
       box-shadow: 0 0 0 2px var(--gold), 0 6px 10px rgba(0, 0, 0, 0.45);
     }
@@ -310,7 +320,7 @@
     }
 
     .tile.chi-picked {
-      transform: translateY(-10px);
+      transform: translateY(-8px);
       border-color: var(--gold);
       box-shadow: 0 0 0 3px var(--gold), 0 6px 10px rgba(0, 0, 0, 0.5);
     }
@@ -324,15 +334,15 @@
     }
 
     .tile svg.pip-svg { width: 92%; height: 92%; display: block; }
-    .tile .man-kanji { font-size: 20px; font-weight: 900; color: #1b1f27; line-height: 1.05; }
-    .tile .man-tag { font-size: 11px; font-weight: 900; color: #b81d13; line-height: 1; }
-    .tile.sm .man-kanji { font-size: 14px; }
+    .tile .man-kanji { font-size: 19px; font-weight: 900; color: #1b1f27; line-height: 1.05; }
+    .tile .man-tag { font-size: 10px; font-weight: 900; color: #b81d13; line-height: 1; }
+    .tile.sm .man-kanji { font-size: 13px; }
     .tile.sm .man-tag { font-size: 8px; }
-    .tile.horiz .man-kanji { font-size: 16px; }
+    .tile.horiz .man-kanji { font-size: 15px; }
     .tile.horiz .man-tag { font-size: 9px; }
-    .tile .honor-char { font-size: 25px; font-weight: 900; line-height: 1; }
-    .tile.sm .honor-char { font-size: 18px; }
-    .tile.horiz .honor-char { font-size: 18px; }
+    .tile .honor-char { font-size: 23px; font-weight: 900; line-height: 1; }
+    .tile.sm .honor-char { font-size: 16px; }
+    .tile.horiz .honor-char { font-size: 16px; }
 
     .c-hon-red { color: #c41b1b; }
     .c-hon-green { color: #0e7a33; }
@@ -458,7 +468,89 @@
       background: rgba(11, 90, 54, 0.35);
     }
 
+    /* スマホ横向き・低高さ画面で上下切れを防ぐ圧縮レイアウト */
+    @media (orientation: landscape) and (max-height: 520px) {
+      .topbar {
+        padding: 2px 6px;
+        font-size: 10px;
+        gap: 4px;
+      }
+      .badge {
+        padding: 1px 4px;
+        font-size: 10px;
+      }
+      .btn {
+        padding: 2px 6px;
+        font-size: 10px;
+      }
+      .table-wrap {
+        margin: 2px 4px;
+        padding: 3px 6px;
+        gap: 2px;
+      }
+      .cpu-area .hand-row {
+        min-height: 16px;
+      }
+      .cpu-area .tile.back {
+        width: 11px;
+        height: 15px;
+      }
+      .center-area {
+        grid-template-columns: 124px 1fr 118px;
+        gap: 4px;
+      }
+      .dora-box, .log-box {
+        padding: 3px 5px;
+        font-size: 9.5px;
+      }
+      .dora-box .hand-row {
+        min-height: 26px !important;
+      }
+      .dora-box .tile.sm {
+        width: 18px;
+        height: 25px;
+      }
+      .river-box .tile.sm {
+        width: 20px;
+        height: 28px;
+      }
+      .river-box .tile.horiz.sm {
+        width: 28px;
+        height: 20px;
+      }
+      .player-area .hand-row {
+        min-height: 40px;
+        padding-top: 4px;
+      }
+      .player-area .tile {
+        width: 31px;
+        height: 40px;
+        border-bottom-width: 2.5px;
+      }
+      .player-area .tile .man-kanji { font-size: 14px; }
+      .player-area .tile .man-tag { font-size: 8px; }
+      .player-area .tile .honor-char { font-size: 17px; }
+      .player-area .melds-row .tile {
+        width: 24px;
+        height: 33px;
+      }
+      .player-area .melds-row .tile .man-kanji { font-size: 11px; }
+      .player-area .melds-row .tile .honor-char { font-size: 13px; }
+    }
+
     @media (orientation: portrait) and (max-width: 650px) {
+      .app {
+        height: auto;
+        min-height: 100dvh;
+        max-height: none;
+        overflow: visible;
+      }
+      .table-wrap {
+        overflow: visible;
+      }
+      .center-area {
+        overflow: visible;
+      }
       .topbar {
         flex-direction: column;
         align-items: stretch;
@@ -612,11 +704,11 @@
         <div class="dora-box">
           <div class="dora-group">
             <div class="dora-title">ドラ表示</div>
-            <div class="hand-row" id="doraTiles" style="min-height:44px;"></div>
+            <div class="hand-row" id="doraTiles" style="min-height:40px;"></div>
           </div>
           <div class="dora-group" style="margin-top:2px;">
             <div class="dora-title">裏ドラ</div>
-            <div class="hand-row" id="uraTiles" style="min-height:44px;"></div>
+            <div class="hand-row" id="uraTiles" style="min-height:40px;"></div>
           </div>
         </div>
 
@@ -1215,7 +1307,7 @@
 
         const isOya = state.oya === who;
         const allTiles = hand.concat(melds.flatMap((m) => m.tiles));
-        const bakaze = state.roundIdx < 4 ? 27 : 28; // 東場=27, 南場=28
+        const bakaze = state.roundIdx < 4 ? 27 : 28;
         const jikaze = isOya ? 27 : 28;
 
         const isTenhou =
@@ -1486,7 +1578,6 @@
             }
           }
 
-          // 純全帯幺九 / 混全帯幺九
           if (pairItem && allMentsu.length === 4) {
             const pairTerm = isTerminalTile(pairItem.tile);
             const pairHonor = pairItem.tile >= 27;
