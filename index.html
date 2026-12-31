@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -26,21 +26,22 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      touch-action: manipulation;
     }
 
     html, body {
       margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--bg);
       color: var(--text);
       font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", monospace;
     }
 
     .app {
-      width: 100vw;
-      height: 100dvh;
+      width: 100%;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -590,6 +591,7 @@
         <span class="badge" id="honbaLabel">供託: 0 / 本場: 0</span>
       </div>
       <div class="status-group">
+        <button class="btn" id="zoomResetBtn" type="button">100%</button>
         <button class="btn" id="autoWinBtn" type="button">自動和了 ON</button>
         <button class="btn" id="soundBtn" type="button">♪ ON</button>
         <button class="btn btn-primary" id="newGameBtn" type="button">新規対局</button>
@@ -2224,6 +2226,34 @@
         initRound();
       }
 
+      function updateZoomButtonLabel() {
+        const btn = document.getElementById("zoomResetBtn");
+        if (!btn) return;
+        const scale = window.visualViewport ? window.visualViewport.scale : 1;
+        const pct = Math.round(scale * 100);
+        btn.textContent = pct === 100 ? "100%" : `${pct}%`;
+      }
+
+      function resetZoom() {
+        const meta = document.querySelector('meta[name="viewport"]');
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        if (meta) {
+          const orig = meta.getAttribute("content");
+          meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover");
+          setTimeout(() => {
+            meta.setAttribute("content", orig);
+            window.scrollTo(0, 0);
+            updateZoomButtonLabel();
+          }, 120);
+        }
+        playSE("select");
+        pushLog("表示倍率を100%へリセットしました（端末仕様で戻らない場合はピンチインで調整）");
+        render();
+      }
+
+      document.getElementById("zoomResetBtn").addEventListener("click", resetZoom);
       document.getElementById("startBtn").addEventListener("click", startMatch);
       document.getElementById("newGameBtn").addEventListener("click", startMatch);
       document.getElementById("autoWinBtn").addEventListener("click", (e) => {
@@ -2235,6 +2265,12 @@
         e.currentTarget.textContent = state.soundOn ? "♪ ON" : "♪ OFF";
       });
 
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", updateZoomButtonLabel);
+        window.visualViewport.addEventListener("scroll", updateZoomButtonLabel);
+      }
+
+      updateZoomButtonLabel();
       render();
     })();
   </script>
