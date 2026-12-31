@@ -6,8 +6,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FC麻雀" />
-  <title>FC初期風 2人打ち麻雀</title>
+  <meta name="apple-mobile-web-app-title" content="レトロ麻雀" />
+  <title>レトロ麻雀</title>
   <style>
     :root {
       --bg: #10141c;
@@ -188,7 +188,6 @@
       min-height: 58px;
     }
 
-    /* COM手牌は横・縦ともにコンパクトな裏面表示 */
     .cpu-area .hand-row {
       min-height: 26px;
       gap: 2px;
@@ -415,7 +414,6 @@
       background: rgba(11, 90, 54, 0.35);
     }
 
-    /* 縦画面（ポートレート）：自分の手牌を2列で大きく、COMと情報エリアを見やすく */
     @media (orientation: portrait) and (max-width: 650px) {
       .topbar {
         flex-direction: column;
@@ -503,7 +501,6 @@
         padding: 6px 12px;
         font-size: 13px;
       }
-      /* 自分の手牌を2列（折り返し）で大きく表示 */
       .player-area .hand-row {
         display: grid;
         grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -606,13 +603,13 @@
 
   <div class="modal show" id="modal">
     <div class="modal-card" id="modalCard">
-      <h1>FC初期風 2人打ち麻雀</h1>
+      <h1>レトロ麻雀</h1>
       <p style="font-size:13px;color:#cbd5e1;margin:6px 0 12px;">
         半荘戦（東1〜南4）／喰いタンあり／フリテン判定／一発・嶺上・槍槓対応
       </p>
       <div class="yaku-list">
         ・一発・嶺上開花・槍槓（加槓対象）・流局聴牌精算に対応<br />
-        ・リーチ後暗槓は待ち牌集合不変＋聴牌維持時のみ許可<br />
+        ・暗槓後のリーチ宣言、およびリーチ後暗槓（待ち不変時）に対応<br />
         ・COMもポン・チー・明槓・暗槓・加槓を実行
       </div>
       <button class="btn btn-primary" id="startBtn" type="button" style="font-size:16px;padding:10px 26px;">
@@ -726,8 +723,8 @@
         5: [[24, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [50, 36, 28, "#c41b1b"], [24, 58, 28, "#0f46ad"], [76, 58, 28, "#0f6b2f"]],
         6: [[24, 14, 28, "#0f6b2f"], [50, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [24, 58, 28, "#c41b1b"], [50, 58, 28, "#c41b1b"], [76, 58, 28, "#c41b1b"]],
         7: [[50, 8, 22, "#c41b1b"], [24, 36, 22, "#0f6b2f"], [50, 36, 22, "#0f6b2f"], [76, 36, 22, "#0f6b2f"], [24, 66, 24, "#0f46ad"], [50, 66, 24, "#0f6b2f"], [76, 66, 24, "#0f46ad"]],
-        8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]],
-        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]]
+        8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]],
+        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]]
       };
 
       function createPinSvg(n) {
@@ -960,12 +957,14 @@
         return getWaits(nextHand, meldsCount, melds).length > 0;
       }
 
+      // 修正: 暗槓後の手牌枚数（14 - melds.length * 3）でリーチ判定できるように変更
       function getRiichiDiscardIndices(who) {
         const hand = state.hands[who];
         const melds = state.melds[who];
         const meldsCount = melds.length;
         if (state.riichi[who]) return [];
-        if (!melds.every((m) => m.type === "ankan") || hand.length !== 14) return [];
+        if (!melds.every((m) => m.type === "ankan")) return [];
+        if (hand.length !== 14 - meldsCount * 3) return [];
         if (state.scores[who] < 1000 || state.wall.length < 4) return [];
         const indices = [];
         hand.forEach((_, idx) => {
@@ -1112,8 +1111,12 @@
 
         const doraTiles = [];
         for (let i = 0; i < state.doraCount; i++) {
-          doraTiles.push(nextDoraTile(state.deadWall[i * 2]));
-          if (state.riichi[who]) doraTiles.push(nextDoraTile(state.deadWall[i * 2 + 1]));
+          const ind = state.deadWall[i * 2];
+          if (ind !== undefined) doraTiles.push(nextDoraTile(ind));
+          if (state.riichi[who]) {
+            const uraInd = state.deadWall[i * 2 + 1];
+            if (uraInd !== undefined) doraTiles.push(nextDoraTile(uraInd));
+          }
         }
         const doraCnt = allTiles.reduce((sum, t) => sum + doraTiles.filter((d) => d === t).length, 0);
         if (doraCnt > 0 && han > 0) {
@@ -1451,6 +1454,7 @@
         state.lastDrawWasRinshan = true;
 
         state.hands[who].push(rinshan);
+        state.hands[who].sort((a, b) => a - b);
         state.drawnTile = rinshan;
 
         const win = scoreHand(who, true, rinshan, { rinshan: true });
@@ -1688,6 +1692,7 @@
         if (tile === undefined) return endRound("流局", "山牌がなくなりました。");
 
         state.hands[who].push(tile);
+        state.hands[who].sort((a, b) => a - b);
         state.drawnTile = tile;
         state.selectedIdx = -1;
         render();
