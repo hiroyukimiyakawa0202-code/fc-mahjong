@@ -499,7 +499,7 @@
 
       const state = {
         roundIdx: 0,
-        oya: "p", // 親 ('p' | 'c')
+        oya: "p",
         honba: 0,
         kyotaku: 0,
         scores: { p: 25000, c: 25000 },
@@ -512,7 +512,6 @@
         rivers: { p: [], c: [] },
         riichi: { p: false, c: false },
         ippatsu: { p: false, c: false },
-        // 天和フラグ: 局開始時に親のみ true、打牌・鳴き・2巡目以降で false
         tenhouEligible: { p: false, c: false },
         turn: "p",
         phase: "idle",
@@ -673,6 +672,8 @@
 
         document.getElementById("logBox").innerHTML = state.logs.map((l) => `<div>${l}</div>`).join("");
 
+        if (state.selectedIdx >= state.hands.p.length) state.selectedIdx = -1;
+
         const pHandEl = document.getElementById("playerHand");
         pHandEl.innerHTML = "";
         state.hands.p.forEach((t, idx) => {
@@ -685,7 +686,6 @@
         renderActions();
       }
 
-      // 厳密な和了形チェック（手牌枚数・同牌4枚制限・一般形/七対子/国士無双）
       function checkAgari(hand, meldsCount) {
         if (!Array.isArray(hand)) return { ok: false };
         const expectedHandLen = 14 - meldsCount * 3;
@@ -700,7 +700,6 @@
           if (counts[t] > 4) return { ok: false };
         }
 
-        // 国士無双（副露なし・14枚のみ）
         if (meldsCount === 0 && hand.length === 14) {
           const yao = [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33];
           if (yao.every((i) => counts[i] >= 1) && yao.some((i) => counts[i] === 2)) {
@@ -708,7 +707,6 @@
           }
         }
 
-        // 七対子（副露なし・14枚のみ）
         if (meldsCount === 0 && hand.length === 14) {
           const pairs = counts.filter((c) => c === 2).length;
           if (pairs === 7) return { ok: true, chitoi: true };
@@ -763,7 +761,6 @@
         const agari = checkAgari(hand, melds.length);
         if (!agari.ok) return null;
 
-        // 天和: 親・ツモ・副露なし・手牌14枚・河0枚・天和フラグ有効
         const isTenhou =
           isTsumo &&
           state.oya === who &&
@@ -924,11 +921,14 @@
             bar.appendChild(b);
           }
           if (opt.chi && opt.chi.length > 0) {
-            const b = document.createElement("button");
-            b.className = "btn btn-gold";
-            b.textContent = "チー";
-            b.onclick = () => doChi("p", opt.tile, opt.chi[0]);
-            bar.appendChild(b);
+            opt.chi.forEach((pair, i) => {
+              const b = document.createElement("button");
+              b.className = "btn btn-gold";
+              const label = opt.chi.length > 1 ? `チー(${i + 1})` : "チー";
+              b.textContent = label;
+              b.onclick = () => doChi("p", opt.tile, pair);
+              bar.appendChild(b);
+            });
           }
           if (opt.kan) {
             const b = document.createElement("button");
@@ -941,9 +941,14 @@
           passBtn.className = "btn";
           passBtn.textContent = "スルー";
           passBtn.onclick = () => {
+            // 重要: 鳴き判定用に混ぜていた相手の捨て牌を必ず元に戻す
+            restoreHandBeforeClaim("p");
             state.claimOptions = null;
-            state.phase = "discard";
-            startTurn("c");
+            if (state.wall.length === 0) {
+              endRound("流局", "山牌がなくなりました。");
+              return;
+            }
+            startTurn("p");
           };
           bar.appendChild(passBtn);
         }
@@ -1032,7 +1037,7 @@
 
       function restoreHandBeforeClaim(who) {
         if (state.claimOptions && Array.isArray(state.claimOptions.baseHand)) {
-          state.hands[who] = [...state.claimOptions.baseHand];
+          state.hands[who] = [...state.claimOptions.baseHand].sort((a, b) => a - b);
         }
       }
 
@@ -1050,10 +1055,12 @@
             removed++;
           }
         }
+        hand.sort((a, b) => a - b);
         state.melds[who].push({ type: "pon", tiles: [tile, tile, tile], sideIdx: 0 });
         state.ippatsu.p = false;
         state.ippatsu.c = false;
         state.claimOptions = null;
+        state.selectedIdx = -1;
         state.turn = who;
         state.phase = "discard";
         playSE("call");
@@ -1073,11 +1080,13 @@
           const i = hand.indexOf(p);
           if (i >= 0) hand.splice(i, 1);
         });
+        hand.sort((a, b) => a - b);
         const tiles = [tile, pair[0], pair[1]].sort((a, b) => a - b);
         state.melds[who].push({ type: "chi", tiles, sideIdx: 0 });
         state.ippatsu.p = false;
         state.ippatsu.c = false;
         state.claimOptions = null;
+        state.selectedIdx = -1;
         state.turn = who;
         state.phase = "discard";
         playSE("call");
@@ -1096,18 +1105,26 @@
         state.melds[who].push({ type: "minkan", tiles: [tile, tile, tile, tile] });
         state.doraCount = Math.min(5, state.doraCount + 1);
         state.claimOptions = null;
+        state.selectedIdx = -1;
         playSE("call");
         showCutin("カン！");
         pushLog(`${who === "p" ? "YOU" : "COM"}がカン`);
         const rinshan = state.wall.pop();
-        state.hands[who].push(rinshan);
-        state.drawnTile = rinshan;
+        if (rinshan !== undefined) {
+          state.hands[who].push(rinshan);
+          state.hands[who].sort((a, b) => a - b);
+          state.drawnTile = rinshan;
+        }
         state.turn = who;
         state.phase = "discard";
         render();
       }
 
       function doWin(winner, loser, isTsumo, info) {
+        if (!isTsumo && state.rivers[loser].length > 0) {
+          state.rivers[loser].pop();
+        }
+        state.claimOptions = null;
         state.phase = "over";
         if (state.riichi[winner]) state.uraRevealed = true;
         playSE("win");
@@ -1151,6 +1168,7 @@
       }
 
       function endRound(title, reason) {
+        state.claimOptions = null;
         state.phase = "over";
         state.honba += 1;
         const modal = document.getElementById("modal");
@@ -1202,6 +1220,10 @@
         state.turn = who;
         state.phase = "discard";
         const tile = state.wall.pop();
+        if (tile === undefined) {
+          endRound("流局", "山牌がなくなりました。");
+          return;
+        }
         state.hands[who].push(tile);
         state.drawnTile = tile;
         state.selectedIdx = -1;
