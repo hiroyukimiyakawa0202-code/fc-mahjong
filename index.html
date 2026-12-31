@@ -129,7 +129,7 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 156px 1fr 124px;
+      grid-template-columns: 164px 1fr 148px;
       gap: 8px;
       align-items: center;
     }
@@ -142,6 +142,13 @@
       border-radius: 6px;
       background: rgba(6, 26, 17, 0.85);
       font-size: 11px;
+    }
+
+    .dora-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #d7f5e5;
+      white-space: nowrap;
     }
 
     .river-box {
@@ -179,6 +186,23 @@
       overflow-x: auto;
       gap: 3px;
       min-height: 58px;
+    }
+
+    /* COM手牌は横・縦ともにコンパクトな裏面表示 */
+    .cpu-area .hand-row {
+      min-height: 26px;
+      gap: 2px;
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+
+    .cpu-area .tile.back {
+      width: 15px;
+      height: 22px;
+      border-width: 1px;
+      border-bottom-width: 2px;
+      border-radius: 2px;
+      background: repeating-linear-gradient(45deg, #1f4d9c, #1f4d9c 2px, #326fd6 2px, #326fd6 4px);
     }
 
     .player-bottom {
@@ -391,65 +415,122 @@
       background: rgba(11, 90, 54, 0.35);
     }
 
-    /* 縦画面（ポートレート）対応 */
-    @media (orientation: portrait) and (max-width: 600px) {
+    /* 縦画面（ポートレート）：自分の手牌を2列で大きく、COMと情報エリアを見やすく */
+    @media (orientation: portrait) and (max-width: 650px) {
       .topbar {
         flex-direction: column;
         align-items: stretch;
         gap: 4px;
-        padding: 6px;
+        padding: 6px 8px;
         font-size: 11px;
       }
       .status-group {
         justify-content: space-between;
+        gap: 4px;
+      }
+      .topbar .status-group:last-child .btn {
+        flex: 1;
+        padding: 5px 6px;
+        font-size: 11px;
       }
       .table-wrap {
+        margin: 4px;
         padding: 6px;
-        gap: 4px;
+        gap: 6px;
+      }
+      .cpu-area .tile.back {
+        width: 13px;
+        height: 19px;
       }
       .center-area {
         grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr 68px;
-        gap: 4px;
+        grid-template-rows: auto 1fr auto;
+        gap: 6px;
       }
       .dora-box {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
-        padding: 4px 6px;
+        padding: 5px 8px;
         height: auto;
+        overflow-x: auto;
+      }
+      .dora-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
       }
       .dora-box .hand-row {
-        min-height: 36px;
+        min-height: 34px;
+        gap: 2px;
+      }
+      .dora-box .tile.sm {
+        width: 22px;
+        height: 32px;
+      }
+      .river-box {
+        min-height: 112px;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 6px 8px;
+      }
+      .river-box .tile.sm {
+        width: 25px;
+        height: 36px;
+      }
+      .river-box .tile.horiz.sm {
+        width: 36px;
+        height: 25px;
       }
       .log-box {
-        height: 68px;
-      }
-      .cpu-area .tile {
-        width: 22px;
-        height: 34px;
-        border-bottom-width: 2px;
-      }
-      .player-area .tile {
-        width: 24px;
-        height: 38px;
-        border-bottom-width: 2.5px;
-      }
-      .player-area .tile .man-kanji { font-size: 13px; }
-      .player-area .tile .man-tag { font-size: 8px; }
-      .player-area .tile .honor-char { font-size: 16px; }
-      .hand-row {
-        min-height: 42px;
-        gap: 2px;
+        height: 54px;
+        padding: 5px 8px;
+        font-size: 11px;
+        line-height: 1.35;
       }
       .player-bottom {
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
+        gap: 5px;
       }
       .action-bar {
         justify-content: flex-start;
+        gap: 6px;
       }
+      .action-bar .btn {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+      /* 自分の手牌を2列（折り返し）で大きく表示 */
+      .player-area .hand-row {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px 4px;
+        overflow: visible;
+        min-height: auto;
+        padding-top: 6px;
+      }
+      .player-area .tile {
+        width: 100%;
+        height: 54px;
+        border-bottom-width: 3.5px;
+        border-radius: 6px;
+      }
+      .player-area .tile .man-kanji { font-size: 20px; }
+      .player-area .tile .man-tag { font-size: 10px; }
+      .player-area .tile .honor-char { font-size: 24px; }
+      .player-area .tile.selected {
+        transform: translateY(-6px);
+      }
+      .player-area .melds-row .tile {
+        width: 32px;
+        height: 46px;
+      }
+      .player-area .melds-row .tile .man-kanji { font-size: 15px; }
+      .player-area .melds-row .tile .man-tag { font-size: 8px; }
+      .player-area .melds-row .tile .honor-char { font-size: 18px; }
     }
   </style>
 </head>
@@ -481,10 +562,14 @@
 
       <div class="center-area">
         <div class="dora-box">
-          <div><strong>ドラ表示</strong></div>
-          <div class="hand-row" id="doraTiles" style="min-height:46px;"></div>
-          <div style="margin-top:2px;"><strong>裏ドラ</strong></div>
-          <div class="hand-row" id="uraTiles" style="min-height:46px;"></div>
+          <div class="dora-group">
+            <div class="dora-title">ドラ表示</div>
+            <div class="hand-row" id="doraTiles" style="min-height:44px;"></div>
+          </div>
+          <div class="dora-group" style="margin-top:2px;">
+            <div class="dora-title">裏ドラ</div>
+            <div class="hand-row" id="uraTiles" style="min-height:44px;"></div>
+          </div>
         </div>
 
         <div class="river-box">
