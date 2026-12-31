@@ -100,6 +100,7 @@
       flex-direction: column;
       gap: 3px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .zone-label {
@@ -181,11 +182,12 @@
     }
 
     .river-tiles {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 3px;
       flex: 1;
+      min-width: 0;
     }
 
     .river-tag {
@@ -199,11 +201,13 @@
     .hand-row {
       display: flex;
       align-items: flex-end;
+      justify-content: center;
       flex-wrap: nowrap;
-      overflow-x: auto;
+      overflow: hidden;
       gap: 3px;
       min-height: 54px;
       padding-top: 8px;
+      width: 100%;
     }
 
     .cpu-area .hand-row {
@@ -211,7 +215,7 @@
       padding-top: 0;
       gap: 2px;
       flex-wrap: wrap;
-      overflow-x: visible;
+      overflow: visible;
     }
 
     .cpu-area .tile.back {
@@ -228,6 +232,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
     }
 
     .melds-row {
@@ -333,7 +338,7 @@
     }
 
     .tile.drawn-gap {
-      margin-left: 10px;
+      margin-left: 8px;
       box-shadow: 0 0 0 1.5px rgba(245, 200, 66, 0.55);
     }
 
@@ -541,20 +546,25 @@
 
     /* 一般の横画面（PC・タブレットなど） */
     @media (orientation: landscape) {
-      .player-area .hand-row { min-height: 82px; gap: 5px; }
-      .player-area .tile { width: 54px; height: 74px; border-bottom-width: 4.5px; }
-      .player-area .tile .man-kanji { font-size: 27px; }
-      .player-area .tile .man-tag { font-size: 12px; }
-      .player-area .tile .honor-char { font-size: 32px; }
-      .player-area .melds-row .tile { width: 38px; height: 52px; }
-      .player-area .melds-row .tile .man-kanji { font-size: 19px; }
-      .player-area .melds-row .tile .honor-char { font-size: 22px; }
-      .river-box .tile.sm { width: 35px; height: 48px; }
-      .river-box .tile.horiz.sm { width: 48px; height: 35px; }
-      .cpu-area .tile.back { width: 20px; height: 28px; }
+      .player-area .hand-row { min-height: 76px; gap: 3px; }
+      .player-area .tile {
+        width: clamp(32px, calc((100vw - 88px) / 14.6), 54px);
+        height: 68px;
+        border-bottom-width: 4px;
+      }
+      .player-area .tile.drawn-gap { margin-left: 7px; }
+      .player-area .tile .man-kanji { font-size: 23px; }
+      .player-area .tile .man-tag { font-size: 11px; }
+      .player-area .tile .honor-char { font-size: 28px; }
+      .player-area .melds-row .tile { width: 36px; height: 50px; }
+      .player-area .melds-row .tile .man-kanji { font-size: 18px; }
+      .player-area .melds-row .tile .honor-char { font-size: 21px; }
+      .river-box .tile.sm { width: 33px; height: 46px; }
+      .river-box .tile.horiz.sm { width: 46px; height: 33px; }
+      .cpu-area .tile.back { width: 18px; height: 26px; }
     }
 
-    /* スマホ横画面：牌を大きくしつつ1画面にぴったり収める */
+    /* スマホ横画面：牌が切れず1画面にぴったり収める */
     @media (orientation: landscape) and (max-height: 520px) {
       .topbar { padding: 2px 6px; font-size: 10px; gap: 4px; }
       .badge { padding: 1px 5px; font-size: 10px; }
@@ -563,33 +573,32 @@
       .cpu-area { gap: 1px; }
       .cpu-area .hand-row { min-height: 18px; }
       .cpu-area .tile.back { width: 14px; height: 20px; }
-      .center-area { grid-template-columns: 112px 1fr 92px; gap: 4px; }
+      .center-area { grid-template-columns: 108px 1fr 90px; gap: 4px; }
       .dora-box, .log-box { padding: 2px 4px; font-size: 9px; line-height: 1.25; }
       .dora-box .hand-row { min-height: 28px !important; padding-top: 0; }
       .dora-box .tile.sm { width: 19px; height: 27px; }
       .river-box { gap: 2px; padding: 2px 5px; }
-      .river-box .tile.sm { width: 24px; height: 33px; }
-      .river-box .tile.horiz.sm { width: 33px; height: 24px; }
+      .river-box .tile.sm { width: 23px; height: 32px; }
+      .river-box .tile.horiz.sm { width: 32px; height: 23px; }
       .player-bottom { gap: 4px; }
       .player-area .hand-row {
-        min-height: 66px;
-        padding-top: 8px;
+        min-height: 62px;
+        padding-top: 7px;
         gap: 2px;
       }
       .player-area .tile {
-        width: calc((100vw - 36px) / 14.4);
-        max-width: 52px;
-        min-width: 36px;
-        height: 58px;
+        width: clamp(26px, calc((100vw - 44px) / 14.8), 48px);
+        height: 54px;
         border-bottom-width: 3px;
+        border-radius: 4px;
       }
-      .player-area .tile.drawn-gap { margin-left: 6px; }
-      .player-area .tile .man-kanji { font-size: 21px; }
-      .player-area .tile .man-tag { font-size: 10px; }
-      .player-area .tile .honor-char { font-size: 25px; }
-      .player-area .melds-row .tile { width: 28px; height: 38px; }
-      .player-area .melds-row .tile .man-kanji { font-size: 13px; }
-      .player-area .melds-row .tile .honor-char { font-size: 16px; }
+      .player-area .tile.drawn-gap { margin-left: 5px; }
+      .player-area .tile .man-kanji { font-size: 18px; }
+      .player-area .tile .man-tag { font-size: 9px; }
+      .player-area .tile .honor-char { font-size: 22px; }
+      .player-area .melds-row .tile { width: 26px; height: 36px; }
+      .player-area .melds-row .tile .man-kanji { font-size: 12px; }
+      .player-area .melds-row .tile .honor-char { font-size: 15px; }
     }
 
     /* 縦画面 */
@@ -668,7 +677,7 @@
           </div>
         </div>
 
-        <div class="river-box">
+        <div class="river-box" id="riverBox">
           <div class="river-row">
             <span class="river-tag">COM</span>
             <span id="cpuRiver" class="river-tiles"></span>
@@ -858,7 +867,7 @@
         6: [[24, 14, 28, "#0f6b2f"], [50, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [24, 58, 28, "#c41b1b"], [50, 58, 28, "#c41b1b"], [76, 58, 28, "#c41b1b"]],
         7: [[50, 8, 22, "#c41b1b"], [24, 36, 22, "#0f6b2f"], [50, 36, 22, "#0f6b2f"], [76, 36, 22, "#0f6b2f"], [24, 66, 24, "#0f46ad"], [50, 66, 24, "#0f6b2f"], [76, 66, 24, "#0f46ad"]],
         8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]],
-        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]]
+        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]]
       };
 
       function createPinSvg(n, isRed = false) {
@@ -897,6 +906,12 @@
         if (t < 18) return `${t - 8}筒`;
         if (t < 27) return `${t - 17}索`;
         return HONORS[t - 27];
+      }
+
+      function getDeadWallTile(idx) {
+        const entry = state.deadWall[idx];
+        if (!entry) return undefined;
+        return typeof entry === "object" ? entry.tile : entry;
       }
 
       function renderTile(t, opts = {}) {
@@ -964,8 +979,8 @@
         const el = document.getElementById(containerId);
         el.innerHTML = "";
         for (let i = 0; i < 5; i++) {
-          const tile = state.deadWall[i * 2 + offset];
-          const show = revealed && i < state.doraCount && tile !== undefined;
+          const tile = getDeadWallTile(i * 2 + offset);
+          const show = revealed && i < state.doraCount && typeof tile === "number";
           el.appendChild(renderTile(show ? tile : 0, { sm: true, back: !show }));
         }
       }
@@ -1013,6 +1028,9 @@
         const pRiverEl = document.getElementById("playerRiver");
         pRiverEl.innerHTML = "";
         state.rivers.p.forEach((d) => pRiverEl.appendChild(renderTile(d.tile, { sm: true, horiz: d.riichi, red: Boolean(d.red) })));
+
+        const riverBox = document.getElementById("riverBox");
+        if (riverBox) riverBox.scrollTop = riverBox.scrollHeight;
 
         document.getElementById("logBox").innerHTML = state.logs.map((l) => `<div>${l}</div>`).join("");
 
@@ -1395,11 +1413,11 @@
 
         const doraTiles = [];
         for (let i = 0; i < state.doraCount; i++) {
-          const ind = state.deadWall[i * 2];
-          if (ind !== undefined) doraTiles.push(nextDoraTile(ind));
+          const ind = getDeadWallTile(i * 2);
+          if (typeof ind === "number") doraTiles.push(nextDoraTile(ind));
           if (state.riichi[who]) {
-            const uraInd = state.deadWall[i * 2 + 1];
-            if (uraInd !== undefined) doraTiles.push(nextDoraTile(uraInd));
+            const uraInd = getDeadWallTile(i * 2 + 1);
+            if (typeof uraInd === "number") doraTiles.push(nextDoraTile(uraInd));
           }
         }
         const doraCnt = allTiles.reduce((sum, t) => sum + doraTiles.filter((d) => d === t).length, 0);
@@ -1814,13 +1832,13 @@
         const rinshanIdx = 13 - state.rinshanDrawn;
         const entry = state.deadWall[rinshanIdx];
         if (!entry || state.wall.length === 0) return endRound("流局", "嶺上牌・山牌がなくなりました。");
-        const rinshan = entry.tile;
+        const rinshan = typeof entry === "object" ? entry.tile : entry;
         state.wall.pop();
         state.rinshanDrawn += 1;
         state.doraCount = Math.min(5, state.doraCount + 1);
         state.lastDrawWasRinshan = true;
 
-        const isRed = Boolean(state.akaDora && entry.red);
+        const isRed = Boolean(state.akaDora && typeof entry === "object" && entry.red);
         state.hands[who].push(rinshan);
         redMarks.hands[who].push({ tile: rinshan, red: isRed });
         const pairs = state.hands[who].map((t, i) => ({ t, r: Boolean(redMarks.hands[who][i]?.red) })).sort((a, b) => a.t - b.t);
