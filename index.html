@@ -483,7 +483,7 @@
       <div class="yaku-list">
         ・和了判定は副露数に応じた手牌枚数（14 - 副露数×3）を厳密検証<br />
         ・天和は「親・鳴きなし・第1巡ツモ・未打牌」の条件を満たす場合のみ成立<br />
-        ・リーチ後は自動でツモ・ツモ切り・和了（トップバーで自動和了ON/OFF切替可）
+        ・リーチ宣言後に1枚捨てると、以後は自動でツモ・ツモ切り・和了
       </div>
       <button class="btn btn-primary" id="startBtn" type="button" style="font-size:16px;padding:10px 26px;">
         対局開始（半荘）
@@ -512,6 +512,7 @@
         melds: { p: [], c: [] },
         rivers: { p: [], c: [] },
         riichi: { p: false, c: false },
+        pendingRiichiDiscard: false,
         ippatsu: { p: false, c: false },
         tenhouEligible: { p: false, c: false },
         turn: "p",
@@ -898,11 +899,11 @@
             b.onclick = () => declareRiichi("p");
             bar.appendChild(b);
           }
-          if (!state.riichi.p && state.selectedIdx >= 0) {
+          if ((!state.riichi.p || state.pendingRiichiDiscard) && state.selectedIdx >= 0) {
             const b = document.createElement("button");
             b.className = "btn";
-            b.textContent = "打牌";
-            b.onclick = () => discardTile("p", state.selectedIdx, false);
+            b.textContent = state.pendingRiichiDiscard ? "リーチ打牌" : "打牌";
+            b.onclick = () => discardTile("p", state.selectedIdx, state.pendingRiichiDiscard);
             bar.appendChild(b);
           }
         }
@@ -956,9 +957,10 @@
       }
 
       function onPlayerTileClick(idx) {
-        if (state.phase !== "discard" || state.turn !== "p" || state.riichi.p) return;
-        if (state.selectedIdx === idx) {
-          discardTile("p", idx, false);
+        if (state.phase !== "discard" || state.turn !== "p") return;
+        if (state.riichi.p && !state.pendingRiichiDiscard) return;
+        if (state.selectedIdx === idx || state.pendingRiichiDiscard) {
+          discardTile("p", idx, state.pendingRiichiDiscard);
         } else {
           state.selectedIdx = idx;
           playSE("select");
@@ -974,6 +976,12 @@
         state.ippatsu[who] = true;
         state.tenhouEligible.p = false;
         state.tenhouEligible.c = false;
+        if (who === "p") {
+          state.pendingRiichiDiscard = true;
+          if (state.selectedIdx < 0 && state.hands.p.length > 0) {
+            state.selectedIdx = state.hands.p.length - 1;
+          }
+        }
         playSE("riichi");
         showCutin("リーチ！");
         pushLog(`${who === "p" ? "YOU" : "COM"}がリーチ宣言`);
@@ -982,6 +990,9 @@
 
       function discardTile(who, idx, riichiFlag) {
         state.tenhouEligible[who] = false;
+        if (who === "p") {
+          state.pendingRiichiDiscard = false;
+        }
         const hand = state.hands[who];
         const tile = hand.splice(idx, 1)[0];
         hand.sort((a, b) => a - b);
@@ -997,7 +1008,6 @@
           const testHand = [...baseHand, tile];
           const ron = scoreHandWithCandidate("p", testHand, false, tile);
 
-          // リーチ中かつ自動和了ONなら自動でロン和了
           if (state.riichi.p && ron && state.autoWinOnRiichi) {
             state.hands.p = testHand;
             doWin("p", "c", false, ron);
@@ -1130,6 +1140,7 @@
           state.rivers[loser].pop();
         }
         state.claimOptions = null;
+        state.pendingRiichiDiscard = false;
         state.phase = "over";
         state.roundSeq += 1;
         if (state.riichi[winner]) state.uraRevealed = true;
@@ -1175,6 +1186,7 @@
 
       function endRound(title, reason) {
         state.claimOptions = null;
+        state.pendingRiichiDiscard = false;
         state.phase = "over";
         state.roundSeq += 1;
         state.honba += 1;
@@ -1237,12 +1249,11 @@
         state.selectedIdx = -1;
         render();
 
-        // プレイヤーがリーチ中の場合：自動ツモ和了 または 自動ツモ切り
-        if (who === "p" && state.riichi.p) {
+        if (who === "p" && state.riichi.p && !state.pendingRiichiDiscard) {
           const win = scoreHand("p", true, tile);
           setTimeout(() => {
             if (state.roundSeq !== seqAtStart) return;
-            if (state.phase !== "discard" || state.turn !== "p" || !state.riichi.p) return;
+            if (state.phase !== "discard" || state.turn !== "p" || !state.riichi.p || state.pendingRiichiDiscard) return;
             if (win && state.autoWinOnRiichi) {
               doWin("p", "c", true, win);
               return;
@@ -1302,6 +1313,7 @@
         state.melds = { p: [], c: [] };
         state.rivers = { p: [], c: [] };
         state.riichi = { p: false, c: false };
+        state.pendingRiichiDiscard = false;
         state.ippatsu = { p: false, c: false };
         state.tenhouEligible = {
           p: state.oya === "p",
