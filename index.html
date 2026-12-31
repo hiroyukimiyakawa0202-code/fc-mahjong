@@ -23,7 +23,7 @@
       --hand-tile-w: 40px;
       --hand-tile-h: 56px;
       --hand-gap: 3px;
-      --drawn-gap: 10px;
+      --drawn-gap: 12px;
     }
 
     * {
@@ -355,7 +355,7 @@
     .tile.drawn-gap {
       margin-left: var(--drawn-gap);
       border-color: #fde047;
-      box-shadow: 0 0 0 2px rgba(245, 200, 66, 0.78);
+      box-shadow: 0 0 0 2px rgba(245, 200, 66, 0.82);
     }
     .tile.drawn-gap.selected {
       box-shadow: 0 0 0 2.5px var(--gold), 0 6px 10px rgba(0, 0, 0, 0.45);
@@ -568,7 +568,7 @@
         --hand-tile-w: 50px;
         --hand-tile-h: 68px;
         --hand-gap: 3px;
-        --drawn-gap: 10px;
+        --drawn-gap: 12px;
       }
       .player-area .hand-row { min-height: 76px; }
       .player-area .tile .man-kanji { font-size: 22px; }
@@ -587,7 +587,7 @@
         --hand-tile-w: 42px;
         --hand-tile-h: 54px;
         --hand-gap: 2px;
-        --drawn-gap: 7px;
+        --drawn-gap: 8px;
       }
       .topbar { padding: 2px 6px; font-size: 10px; gap: 4px; }
       .badge { padding: 1px 5px; font-size: 10px; }
@@ -1007,16 +1007,16 @@
           handEl.style.removeProperty("--drawn-gap");
           return;
         }
-        const avail = handEl.clientWidth;
+        const avail = Math.floor(handEl.getBoundingClientRect().width || handEl.clientWidth || 0);
         if (!avail || tileCount <= 0) return;
 
         const isCompactLandscape = window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
         const maxW = isCompactLandscape ? 46 : 54;
-        const minW = 20;
+        const minW = 18;
         const gap = tileCount >= 13 ? (isCompactLandscape ? 2 : 3) : 4;
-        const drawnGap = hasDrawnGap ? (isCompactLandscape ? 7 : 10) : 0;
+        const drawnGap = hasDrawnGap ? (isCompactLandscape ? 8 : 12) : 0;
         const totalGaps = Math.max(0, tileCount - 1) * gap + drawnGap;
-        const fittedW = Math.max(minW, Math.min(maxW, Math.floor((avail - totalGaps - 2) / tileCount)));
+        const fittedW = Math.max(minW, Math.min(maxW, Math.floor((avail - totalGaps - 4) / tileCount)));
         const ratio = isCompactLandscape ? 1.28 : 1.36;
         const fittedH = Math.round(fittedW * ratio);
 
@@ -2179,9 +2179,9 @@
         } else {
           state.hands.c.push(tile);
           redMarks.hands.c.push({ tile, red: Boolean(entry.red) });
-          const pairs = state.hands.c.map((t, i) => ({ t, red: Boolean(redMarks.hands.c[i]?.red) })).sort((a, b) => a.t - b.t);
+          const pairs = state.hands.c.map((t, i) => ({ t, r: Boolean(redMarks.hands.c[i]?.red) })).sort((a, b) => a.t - b.t);
           state.hands.c = pairs.map((x) => x.t);
-          redMarks.hands.c = pairs.map((x) => ({ tile: x.t, red: x.red }));
+          redMarks.hands.c = pairs.map((x) => ({ tile: x.t, red: x.r }));
         }
 
         state.selectedIdx = -1;
