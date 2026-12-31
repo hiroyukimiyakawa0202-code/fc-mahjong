@@ -81,7 +81,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       margin: 4px 6px;
       padding: 6px 10px;
       border: 3px solid var(--border);
@@ -94,28 +94,6 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-    }
-
-    .cpu-hand-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border: 1px solid rgba(216, 212, 200, 0.45);
-      border-radius: 5px;
-      background: rgba(5, 22, 14, 0.72);
-      font-size: 12px;
-      font-weight: 700;
-      color: #e6f7ee;
-      width: fit-content;
-    }
-
-    .cpu-count-pill {
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: #173627;
-      border: 1px solid #96c7ad;
-      color: var(--gold);
     }
 
     .zone-label {
@@ -151,9 +129,9 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 156px 1fr 132px;
+      grid-template-columns: 156px 1fr 124px;
       gap: 8px;
-      align-items: stretch;
+      align-items: center;
     }
 
     .dora-box, .log-box {
@@ -169,72 +147,29 @@
     .river-box {
       height: 100%;
       overflow-y: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 6px 8px;
-      border: 1px solid rgba(216, 212, 200, 0.55);
-      border-radius: 6px;
-      background: rgba(5, 22, 14, 0.78);
-    }
-
-    .river-lane {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding: 5px 6px;
-      border-radius: 5px;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(150, 199, 173, 0.28);
-    }
-
-    .river-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 800;
-      color: #d7f5e5;
-      border-bottom: 1px solid rgba(150, 199, 173, 0.25);
-      padding-bottom: 2px;
-    }
-
-    .river-count {
-      color: var(--gold);
-      font-size: 10px;
-    }
-
-    .river-tiles {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 3px;
-      align-items: center;
-    }
-
-    .river-item {
-      position: relative;
-      display: flex;
-      align-items: center;
       justify-content: center;
+      gap: 5px;
+      padding: 5px 7px;
+      border: 1px solid rgba(216, 212, 200, 0.45);
+      border-radius: 6px;
+      background: rgba(5, 22, 14, 0.72);
     }
 
-    .river-seq {
-      position: absolute;
-      top: -3px;
-      left: 0;
-      z-index: 2;
-      padding: 0 3px;
-      border-radius: 2px;
-      background: rgba(16, 20, 28, 0.88);
-      color: #e2e8f0;
-      font-size: 8px;
-      line-height: 1.2;
-      pointer-events: none;
+    .river-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px;
     }
 
-    .river-item.latest .tile {
-      outline: 2px solid var(--gold);
-      box-shadow: 0 0 8px rgba(245, 200, 66, 0.75);
+    .river-tag {
+      width: 34px;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #bce5cf;
     }
 
     .hand-row {
@@ -323,9 +258,9 @@
     .tile.suit-sou { background: linear-gradient(180deg, #f7fff9 0%, #e2f6e8 100%); }
     .tile.suit-hon { background: linear-gradient(180deg, #fffdf5 0%, #f5edd4 100%); }
 
-    .tile.sm { width: 100%; max-width: 34px; height: 42px; border-bottom-width: 2.5px; border-radius: 4px; }
-    .tile.horiz { width: 44px; height: 32px; border-bottom-width: 3px; flex-direction: row; gap: 1px; }
-    .tile.horiz.sm { width: 100%; max-width: 44px; height: 28px; border-bottom-width: 2px; gap: 1px; }
+    .tile.sm { width: 29px; height: 42px; border-bottom-width: 2.5px; border-radius: 4px; }
+    .tile.horiz { width: 56px; height: 40px; border-bottom-width: 3px; flex-direction: row; gap: 2px; }
+    .tile.horiz.sm { width: 42px; height: 29px; border-bottom-width: 2px; gap: 1px; }
 
     .tile.back {
       border-color: var(--border);
@@ -352,11 +287,11 @@
     .tile .man-tag { font-size: 11px; font-weight: 900; color: #b81d13; line-height: 1; }
     .tile.sm .man-kanji { font-size: 14px; }
     .tile.sm .man-tag { font-size: 8px; }
-    .tile.horiz .man-kanji { font-size: 14px; }
-    .tile.horiz .man-tag { font-size: 8px; }
+    .tile.horiz .man-kanji { font-size: 16px; }
+    .tile.horiz .man-tag { font-size: 9px; }
     .tile .honor-char { font-size: 25px; font-weight: 900; line-height: 1; }
     .tile.sm .honor-char { font-size: 18px; }
-    .tile.horiz .honor-char { font-size: 16px; }
+    .tile.horiz .honor-char { font-size: 18px; }
 
     .c-hon-red { color: #c41b1b; }
     .c-hon-green { color: #0e7a33; }
@@ -456,32 +391,69 @@
       background: rgba(11, 90, 54, 0.35);
     }
 
-    .rotate-hint {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: #0b0f17;
-      color: var(--gold);
-      text-align: center;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    @media (orientation: portrait) and (max-width: 900px) {
-      .rotate-hint { display: flex; }
+    /* 縦画面（ポートレート）対応 */
+    @media (orientation: portrait) and (max-width: 600px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 6px;
+        font-size: 11px;
+      }
+      .status-group {
+        justify-content: space-between;
+      }
+      .table-wrap {
+        padding: 6px;
+        gap: 4px;
+      }
+      .center-area {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr 68px;
+        gap: 4px;
+      }
+      .dora-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 6px;
+        height: auto;
+      }
+      .dora-box .hand-row {
+        min-height: 36px;
+      }
+      .log-box {
+        height: 68px;
+      }
+      .cpu-area .tile {
+        width: 22px;
+        height: 34px;
+        border-bottom-width: 2px;
+      }
+      .player-area .tile {
+        width: 24px;
+        height: 38px;
+        border-bottom-width: 2.5px;
+      }
+      .player-area .tile .man-kanji { font-size: 13px; }
+      .player-area .tile .man-tag { font-size: 8px; }
+      .player-area .tile .honor-char { font-size: 16px; }
+      .hand-row {
+        min-height: 42px;
+        gap: 2px;
+      }
+      .player-bottom {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+      .action-bar {
+        justify-content: flex-start;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="rotate-hint">
-    iPhoneを横画面（ランドスケープ）にしてください<br />
-    <span style="font-size:13px;color:#cbd5e1;margin-top:8px;display:block;">画面ロックがオンの場合は解除してください</span>
-  </div>
-
   <div class="app">
     <div class="topbar">
       <div class="status-group">
@@ -504,11 +476,7 @@
           <span id="cpuRiichiStick" style="display:none;" class="riichi-stick"></span>
           <span id="cpuMelds" class="melds-row"></span>
         </div>
-        <div class="cpu-hand-meta" id="cpuHandMeta">
-          <span>手牌</span>
-          <span class="cpu-count-pill" id="cpuTileCount">0枚</span>
-          <span id="cpuStateText">待機中</span>
-        </div>
+        <div class="hand-row" id="cpuHand"></div>
       </div>
 
       <div class="center-area">
@@ -520,19 +488,13 @@
         </div>
 
         <div class="river-box">
-          <div class="river-lane">
-            <div class="river-header">
-              <span>COM 捨て牌</span>
-              <span class="river-count" id="cpuRiverCount">0枚</span>
-            </div>
-            <div class="river-tiles" id="cpuRiver"></div>
+          <div class="river-row">
+            <span class="river-tag">COM</span>
+            <span id="cpuRiver" class="river-row"></span>
           </div>
-          <div class="river-lane">
-            <div class="river-header">
-              <span>YOU 捨て牌</span>
-              <span class="river-count" id="playerRiverCount">0枚</span>
-            </div>
-            <div class="river-tiles" id="playerRiver"></div>
+          <div class="river-row">
+            <span class="river-tag">YOU</span>
+            <span id="playerRiver" class="river-row"></span>
           </div>
         </div>
 
@@ -564,8 +526,8 @@
         半荘戦（東1〜南4）／喰いタンあり／フリテン判定／一発・嶺上・槍槓対応
       </p>
       <div class="yaku-list">
-        ・COMの伏せ牌表示を廃止し、残り枚数と捨て牌の順目・直前打牌を見やすく表示<br />
         ・一発・嶺上開花・槍槓（加槓対象）・流局聴牌精算に対応<br />
+        ・リーチ後暗槓は待ち牌集合不変＋聴牌維持時のみ許可<br />
         ・COMもポン・チー・明槓・暗槓・加槓を実行
       </div>
       <button class="btn btn-primary" id="startBtn" type="button" style="font-size:16px;padding:10px 26px;">
@@ -666,7 +628,7 @@
         3: [[27, 25, 14, "#0f46ad"], [50, 50, 14, "#c41b1b"], [73, 75, 14, "#0f6b2f"]],
         4: [[28, 28, 15, "#0f46ad"], [72, 28, 15, "#0f6b2f"], [28, 72, 15, "#0f6b2f"], [72, 72, 15, "#0f46ad"]],
         5: [[28, 26, 13, "#0f46ad"], [72, 26, 13, "#0f6b2f"], [50, 50, 13, "#c41b1b"], [28, 74, 13, "#0f6b2f"], [72, 74, 13, "#0f46ad"]],
-        6: [[28, 24, 12, "#0f6b2f"], [72, 24, 12, "#0f6b2f"], [28, 50, 12, "#c41b1b"], [72, 50, 12, "#c41b1b"], [28, 76, 12, "#0f6b2f"], [72, 76, 12, "#0f6b2f"]],
+        6: [[28, 24, 12, "#0f6b2f"], [72, 24, 12, "#0f6b2f"], [28, 50, 12, "#c41b1b"], [72, 50, 12, "#c41b1b"], [28, 76, 12, "#0f6b2f"], [72, 76, 12, "#0f46ad"]],
         7: [[26, 22, 11, "#0f6b2f"], [50, 29, 11, "#0f6b2f"], [74, 36, 11, "#0f6b2f"], [28, 60, 11, "#c41b1b"], [72, 60, 11, "#c41b1b"], [28, 82, 11, "#c41b1b"], [72, 82, 11, "#c41b1b"]],
         8: [[28, 20, 10.5, "#0f46ad"], [72, 20, 10.5, "#0f46ad"], [28, 40, 10.5, "#0f46ad"], [72, 40, 10.5, "#0f46ad"], [28, 60, 10.5, "#0f46ad"], [72, 60, 10.5, "#0f46ad"], [28, 80, 10.5, "#0f46ad"], [72, 80, 10.5, "#0f46ad"]],
         9: [[24, 22, 10.5, "#c41b1b"], [50, 22, 10.5, "#c41b1b"], [76, 22, 10.5, "#c41b1b"], [24, 50, 10.5, "#0f46ad"], [50, 50, 10.5, "#0f46ad"], [76, 50, 10.5, "#0f46ad"], [24, 78, 10.5, "#0f6b2f"], [50, 78, 10.5, "#0f6b2f"], [76, 78, 10.5, "#0f6b2f"]]
@@ -679,8 +641,8 @@
         5: [[24, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [50, 36, 28, "#c41b1b"], [24, 58, 28, "#0f46ad"], [76, 58, 28, "#0f6b2f"]],
         6: [[24, 14, 28, "#0f6b2f"], [50, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [24, 58, 28, "#c41b1b"], [50, 58, 28, "#c41b1b"], [76, 58, 28, "#c41b1b"]],
         7: [[50, 8, 22, "#c41b1b"], [24, 36, 22, "#0f6b2f"], [50, 36, 22, "#0f6b2f"], [76, 36, 22, "#0f6b2f"], [24, 66, 24, "#0f46ad"], [50, 66, 24, "#0f6b2f"], [76, 66, 24, "#0f46ad"]],
-        8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f46ad"], [76, 68, 22, "#0f6b2f"]],
-        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f46ad"], [76, 68, 22, "#0f6b2f"]]
+        8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]],
+        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]]
       };
 
       function createPinSvg(n) {
@@ -777,31 +739,6 @@
         }
       }
 
-      function renderRiverLane(containerId, countId, river, who) {
-        const el = document.getElementById(containerId);
-        const countEl = document.getElementById(countId);
-        el.innerHTML = "";
-        countEl.textContent = `${river.length}枚`;
-
-        river.forEach((d, idx) => {
-          const wrap = document.createElement("div");
-          wrap.className = "river-item";
-          const isLatest = state.lastDiscard && state.lastDiscard.who === who && idx === river.length - 1;
-          if (isLatest) wrap.classList.add("latest");
-
-          const seq = document.createElement("span");
-          seq.className = "river-seq";
-          seq.textContent = String(idx + 1);
-          wrap.appendChild(seq);
-
-          const isTarget = state.phase === "claim" && isLatest;
-          const tileEl = renderTile(d.tile, { sm: true, horiz: d.riichi, target: isTarget });
-          tileEl.title = `${idx + 1}巡目: ${formatTileLabel(d.tile)}${d.riichi ? "（リーチ）" : ""}`;
-          wrap.appendChild(tileEl);
-          el.appendChild(wrap);
-        });
-      }
-
       function render() {
         document.getElementById("roundLabel").textContent = ROUNDS[state.roundIdx] || "終局";
         document.getElementById("wallLabel").textContent = `山: ${state.wall.length}`;
@@ -811,19 +748,24 @@
         document.getElementById("cpuRiichiStick").style.display = state.riichi.c ? "inline-block" : "none";
         document.getElementById("playerRiichiStick").style.display = state.riichi.p ? "inline-block" : "none";
 
-        document.getElementById("cpuTileCount").textContent = `${state.hands.c.length}枚`;
-        let cpuState = "待機中";
-        if (state.phase === "over") cpuState = "局終了";
-        else if (state.riichi.c) cpuState = "リーチ中";
-        else if (state.turn === "c" && state.phase === "discard") cpuState = "思考中…";
-        document.getElementById("cpuStateText").textContent = cpuState;
+        const cpuHandEl = document.getElementById("cpuHand");
+        cpuHandEl.innerHTML = "";
+        state.hands.c.forEach(() => cpuHandEl.appendChild(renderTile(0, { back: true })));
         renderMelds(document.getElementById("cpuMelds"), state.melds.c, true);
 
         renderDoraRow("doraTiles", 0, true);
         renderDoraRow("uraTiles", 1, state.uraRevealed && (state.riichi.p || state.riichi.c));
 
-        renderRiverLane("cpuRiver", "cpuRiverCount", state.rivers.c, "c");
-        renderRiverLane("playerRiver", "playerRiverCount", state.rivers.p, "p");
+        const cRiverEl = document.getElementById("cpuRiver");
+        cRiverEl.innerHTML = "";
+        state.rivers.c.forEach((d, idx) => {
+          const isTarget = state.phase === "claim" && state.lastDiscard && state.lastDiscard.who === "c" && idx === state.rivers.c.length - 1;
+          cRiverEl.appendChild(renderTile(d.tile, { sm: true, horiz: d.riichi, target: isTarget }));
+        });
+
+        const pRiverEl = document.getElementById("playerRiver");
+        pRiverEl.innerHTML = "";
+        state.rivers.p.forEach((d) => pRiverEl.appendChild(renderTile(d.tile, { sm: true, horiz: d.riichi })));
 
         document.getElementById("logBox").innerHTML = state.logs.map((l) => `<div>${l}</div>`).join("");
 
@@ -840,7 +782,6 @@
         renderActions();
       }
 
-      // 国士無双判定（暗槓のみ許容、13種＋雀頭1種）
       function checkKokushi(hand, melds) {
         if (!Array.isArray(melds) || !melds.every((m) => m.type === "ankan")) return false;
         const totalTiles = hand.length + melds.length * 4;
@@ -994,6 +935,10 @@
         return 31 + ((ind - 31 + 1) % 3);
       }
 
+      function ceil10(n) {
+        return Math.ceil(n / 10) * 10;
+      }
+
       function ceil100(n) {
         return Math.ceil(n / 100) * 100;
       }
@@ -1103,7 +1048,7 @@
             else if (m.type === "minkan" || m.type === "kakan") fu += 8;
             else if (m.type === "pon") fu += 4;
           });
-          fu = Math.min(110, ceil100(fu));
+          fu = Math.min(110, ceil10(fu));
         }
 
         const pts = calcBasePoints(han, fu, isOya, isTsumo);
@@ -1150,7 +1095,7 @@
           addActionBtn(bar, "槍槓ロン！", "btn-primary btn-pulse", () => {
             state.pendingChankan = null;
             state.hands.p = [...pc.defenderBaseHand, pc.tile].sort((a, b) => a - b);
-            doWin("p", "c", false, pc.winInfo);
+            doWin("p", pc.actor, false, pc.winInfo);
           });
           addActionBtn(bar, "スルー", "", () => {
             const { actor, meldIdx, tile } = pc;
@@ -1352,7 +1297,9 @@
           }
         }
 
-        state.ippatsu[who] = false;
+        if (!riichiFlag) {
+          state.ippatsu[who] = false;
+        }
         if (state.wall.length === 0) return endRound("流局", "山牌がなくなりました。");
         startTurn(opp);
       }
@@ -1419,7 +1366,6 @@
         state.lastDrawWasRinshan = true;
 
         state.hands[who].push(rinshan);
-        state.hands[who].sort((a, b) => a - b);
         state.drawnTile = rinshan;
 
         const win = scoreHand(who, true, rinshan, { rinshan: true });
@@ -1479,9 +1425,9 @@
         const winInfo = furiten ? null : scoreHandWithCandidate(opp, oppTest, false, tile, { chankan: true });
 
         if (winInfo) {
-          if (opp === "c") {
-            state.hands.c = oppTest;
-            return doWin("c", "p", false, winInfo);
+          if (opp === "c" || (opp === "p" && state.riichi.p && state.autoWinOnRiichi)) {
+            state.hands[opp] = oppTest;
+            return doWin(opp, who, false, winInfo);
           }
           state.pendingChankan = { actor: who, meldIdx, tile, defenderBaseHand: oppBase, winInfo };
           state.phase = "chankan";
@@ -1502,8 +1448,12 @@
         };
       }
 
+      function checkTobi() {
+        return state.scores.p < 0 || state.scores.c < 0;
+      }
+
       function advanceRound(keepOya) {
-        if (state.roundIdx >= ROUNDS.length - 1) return showFinalResult();
+        if (checkTobi() || state.roundIdx >= ROUNDS.length - 1) return showFinalResult();
         if (keepOya) {
           state.honba += 1;
         } else {
@@ -1538,6 +1488,7 @@
         state.scores[loser] -= pts;
         state.kyotaku = 0;
 
+        const isEnd = checkTobi() || state.roundIdx >= ROUNDS.length - 1;
         openModal(`
           <h2>${winner === "p" ? "YOU" : "COM"} ${isTsumo ? "ツモ和了" : "ロン和了"}！</h2>
           <div class="win-showcase">
@@ -1553,7 +1504,7 @@
             <hr style="border-color:#334155;" />
             <strong>移動点数: ${pts}点</strong>（本場 ${state.honba}）
           </div>
-        `, state.roundIdx >= ROUNDS.length - 1 ? "最終結果へ" : "次の局へ", () => advanceRound(winner === state.oya));
+        `, isEnd ? "最終結果へ" : "次の局へ", () => advanceRound(winner === state.oya));
 
         if (typeof winTile === "number") {
           document.getElementById("winTileSlot").appendChild(renderTile(winTile, { winTile: true }));
@@ -1600,9 +1551,10 @@
         state.honba += 1;
         pushLog(`${title}: ${payMsg}（親${oyaTenpai ? "継続" : "流れ"}）`);
 
+        const isEnd = checkTobi() || state.roundIdx >= ROUNDS.length - 1;
         openModal(
           `<h2>${title}</h2><p style="font-size:14px;color:#cbd5e1;">${reason}<br />${payMsg}</p>`,
-          state.roundIdx >= ROUNDS.length - 1 ? "最終結果へ" : "次の局へ",
+          isEnd ? "最終結果へ" : "次の局へ",
           () => advanceRound(oyaTenpai)
         );
         render();
