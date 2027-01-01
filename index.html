@@ -357,18 +357,31 @@
       object-fit: contain;
       display: block;
       pointer-events: none;
+      transform: scale(1.32);
+      transform-origin: center;
     }
 
     .tile.horiz .tile-img {
       width: 100%;
       height: 100%;
-      transform: rotate(-90deg) scale(1.22);
+      transform: rotate(-90deg) scale(1.32);
     }
 
     .tile.has-img {
       background: transparent;
+      border-color: transparent;
+      border-bottom-color: transparent;
       text-shadow: none;
       overflow: visible;
+    }
+
+    .tile.has-img.selected,
+    .tile.has-img.drawn-gap,
+    .tile.has-img.chi-candidate,
+    .tile.has-img.chi-picked,
+    .tile.has-img.target-claim,
+    .tile.has-img.win-tile {
+      border-color: var(--gold);
     }
 
     .tile.has-img.back {
@@ -977,7 +990,7 @@
         3: [[50, 12, 28, "#c41b1b"], [27, 56, 30, "#0f6b2f"], [73, 56, 30, "#0f6b2f"]],
         4: [[27, 14, 28, "#0f6b2f"], [73, 14, 28, "#0f46ad"], [27, 58, 28, "#0f46ad"], [73, 58, 28, "#0f6b2f"]],
         5: [[24, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [50, 36, 28, "#c41b1b"], [24, 58, 28, "#0f46ad"], [76, 58, 28, "#0f6b2f"]],
-        6: [[24, 14, 28, "#0f6b2f"], [50, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [24, 58, 28, "#c41b1b"], [50, 58, 28, "#c41b1b"], [76, 58, 28, "#c41b1b"]],
+        6: [[24, 14, 28, "#0f6b2f"], [50, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [24, 58, 28, "#c41b1b"], [50, 58, 28, "#c41b1b"], [76, 58, 28, "#0f6b2f"]],
         7: [[50, 8, 22, "#c41b1b"], [24, 36, 22, "#0f6b2f"], [50, 36, 22, "#0f6b2f"], [76, 36, 22, "#0f6b2f"], [24, 66, 24, "#0f46ad"], [50, 66, 24, "#0f6b2f"], [76, 66, 24, "#0f46ad"]],
         8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]],
         9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]]
