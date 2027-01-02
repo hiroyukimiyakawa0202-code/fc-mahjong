@@ -477,3 +477,2092 @@
     .c-hon-red { color: #c41b1b; }
     .c-hon-green { color: #0e7a33; }
     .c-hon-blk { color: #161c28; }
+    .cutin {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .cutin.show { display: flex; }
+
+    .cutin-banner {
+      padding: 14px 36px;
+      border: 4px solid #fff;
+      background: linear-gradient(90deg, #7a1010, #d4261c, #7a1010);
+      color: #fff6b3;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(6, 9, 15, 0.88);
+    }
+    .modal.show { display: flex; }
+
+    .modal-card {
+      width: min(580px, 95vw);
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 16px 20px;
+      border: 3px solid var(--gold);
+      border-radius: 8px;
+      background: #141c2b;
+      text-align: center;
+    }
+
+    .modal-card h1, .modal-card h2 { margin: 0 0 8px; color: var(--gold); }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
+      text-align: left;
+    }
+
+    .rule-box {
+      padding: 10px;
+      border: 1px solid #445577;
+      border-radius: 6px;
+      background: #0c111b;
+    }
+
+    .rule-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .seg-group { display: flex; gap: 6px; }
+
+    .seg-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border: 1.5px solid #64748b;
+      border-radius: 4px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      border-color: var(--gold);
+      background: #991b1b;
+      color: #fff8d6;
+    }
+
+    .win-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 2px solid #fff3b0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #991b1b, #dc2626);
+      color: #fff7cc;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 0 10px rgba(245, 200, 66, 0.45);
+    }
+
+    .rank-badge.mangan {
+      background: linear-gradient(90deg, #92400e, #d97706);
+    }
+
+    .yaku-list {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border: 1px solid #445577;
+      border-radius: 6px;
+      background: #0c111b;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .win-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #445577;
+      border-radius: 6px;
+      background: #0c111b;
+    }
+
+    .win-tile-tag {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .win-hand-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      margin: 8px 0;
+      padding: 8px;
+      border: 1px solid #5a8f74;
+      border-radius: 6px;
+      background: rgba(11, 90, 54, 0.35);
+    }
+
+    @media (orientation: landscape) {
+      :root {
+        --hand-tile-w: 50px;
+        --hand-tile-h: 68px;
+        --hand-gap: 3px;
+        --drawn-gap: 12px;
+      }
+      .player-area .hand-row { min-height: 76px; }
+      .player-area .tile .man-kanji { font-size: 22px; }
+      .player-area .tile .man-tag { font-size: 11px; }
+      .player-area .tile .honor-char { font-size: 27px; }
+      .player-area .melds-row .tile { width: 36px; height: 50px; }
+      .player-area .melds-row .tile .man-kanji { font-size: 18px; }
+      .player-area .melds-row .tile .honor-char { font-size: 21px; }
+      .river-box .tile.sm { width: 33px; height: 46px; }
+      .river-box .tile.horiz.sm { width: 46px; height: 33px; }
+      .cpu-area .tile.back { width: 18px; height: 26px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      :root {
+        --hand-tile-w: 42px;
+        --hand-tile-h: 54px;
+        --hand-gap: 2px;
+        --drawn-gap: 8px;
+      }
+      .topbar { padding: 2px 6px; font-size: 10px; gap: 4px; }
+      .badge { padding: 1px 5px; font-size: 10px; }
+      .btn { padding: 2px 6px; font-size: 10px; }
+      .table-wrap { margin: 2px 4px; padding: 3px 6px; gap: 2px; }
+      .cpu-area { gap: 1px; }
+      .cpu-area .hand-row { min-height: 18px; }
+      .cpu-area .tile.back { width: 14px; height: 20px; }
+      .center-area { grid-template-columns: 108px 1fr 90px; gap: 4px; }
+      .dora-box, .log-box { padding: 2px 4px; font-size: 9px; line-height: 1.25; }
+      .dora-box .hand-row { min-height: 28px !important; padding-top: 0; }
+      .dora-box .tile.sm { width: 19px; height: 27px; }
+      .river-box { gap: 2px; padding: 2px 5px; }
+      .river-box .tile.sm { width: 23px; height: 32px; }
+      .river-box .tile.horiz.sm { width: 32px; height: 23px; }
+      .player-bottom { gap: 4px; }
+      .wait-bar .tile.sm { width: 15px; height: 21px; }
+      .player-area .hand-row { min-height: 62px; padding-top: 7px; }
+      .player-area .tile { border-bottom-width: 3px; border-radius: 4px; }
+      .player-area .tile .man-kanji { font-size: 18px; }
+      .player-area .tile .man-tag { font-size: 9px; }
+      .player-area .tile .honor-char { font-size: 22px; }
+      .player-area .melds-row .tile { width: 26px; height: 36px; }
+      .player-area .melds-row .tile .man-kanji { font-size: 12px; }
+      .player-area .melds-row .tile .honor-char { font-size: 15px; }
+    }
+
+    @media (orientation: portrait) and (max-width: 650px) {
+      html, body { overflow: auto; }
+      .app { height: auto; min-height: 100dvh; max-height: none; overflow: visible; }
+      .table-wrap, .center-area { overflow: visible; }
+      .rule-grid { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px; font-size: 11px; }
+      .status-group { justify-content: space-between; gap: 4px; }
+      .topbar .status-group:last-child .btn { flex: 1; padding: 5px 6px; font-size: 11px; }
+      .table-wrap { margin: 4px; padding: 6px; gap: 6px; }
+      .cpu-area .tile.back { width: 13px; height: 19px; }
+      .center-area { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: 6px; }
+      .dora-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; height: auto; overflow-x: auto; }
+      .dora-group { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+      .dora-box .hand-row { min-height: 34px; gap: 2px; padding-top: 0; }
+      .dora-box .tile.sm { width: 22px; height: 32px; }
+      .river-box { min-height: 112px; justify-content: flex-start; gap: 6px; padding: 6px 8px; }
+      .river-box .tile.sm { width: 25px; height: 36px; }
+      .river-box .tile.horiz.sm { width: 36px; height: 25px; }
+      .log-box { height: 54px; padding: 5px 8px; font-size: 11px; line-height: 1.35; }
+      .player-bottom { flex-direction: column; align-items: stretch; gap: 5px; }
+      .action-bar { justify-content: flex-start; gap: 6px; }
+      .action-bar .btn { padding: 6px 12px; font-size: 13px; }
+      .player-area .hand-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px 4px; overflow: visible; min-height: auto; padding-top: 6px; }
+      .player-area .hand-row .tile { width: 100%; height: 54px; border-bottom-width: 3.5px; border-radius: 6px; }
+      .player-area .tile.drawn-gap { margin-left: 0; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245, 200, 66, 0.85); }
+      .player-area .tile .man-kanji { font-size: 20px; }
+      .player-area .tile .man-tag { font-size: 10px; }
+      .player-area .tile .honor-char { font-size: 24px; }
+      .player-area .tile.selected, .player-area .tile.chi-picked { transform: translateY(-6px); }
+      .player-area .melds-row .tile { width: 32px; height: 46px; }
+      .player-area .melds-row .tile .man-kanji { font-size: 15px; }
+      .player-area .melds-row .tile .man-tag { font-size: 8px; }
+      .player-area .melds-row .tile .honor-char { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="status-group">
+        <span class="badge" id="roundLabel">東1局</span>
+        <span class="badge" id="wallLabel">山: 0</span>
+        <span class="badge" id="scoreLabel">YOU 25000 / COM 25000</span>
+        <span class="badge" id="honbaLabel">供託: 0 / 本場: 0</span>
+      </div>
+      <div class="status-group">
+        <button class="btn" id="zoomResetBtn" type="button">100%</button>
+        <button class="btn" id="autoWinBtn" type="button">自動和了 ON</button>
+        <button class="btn" id="soundBtn" type="button">♪ ON</button>
+        <button class="btn btn-primary" id="newGameBtn" type="button">新規対局</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="cpu-area">
+        <div class="zone-label">
+          <span>COM</span>
+          <span id="cpuRiichiStick" style="display:none;" class="riichi-stick"></span>
+          <span id="cpuMelds" class="melds-row"></span>
+        </div>
+        <div class="hand-row" id="cpuHand"></div>
+      </div>
+
+      <div class="center-area">
+        <div class="dora-box">
+          <div class="dora-group">
+            <div class="dora-title">ドラ表示</div>
+            <div class="hand-row" id="doraTiles" style="min-height:36px;"></div>
+          </div>
+          <div class="dora-group" style="margin-top:2px;">
+            <div class="dora-title">裏ドラ</div>
+            <div class="hand-row" id="uraTiles" style="min-height:36px;"></div>
+          </div>
+        </div>
+
+        <div class="river-box" id="riverBox">
+          <div class="river-row">
+            <span class="river-tag">COM</span>
+            <span id="cpuRiver" class="river-tiles"></span>
+          </div>
+          <div class="river-row">
+            <span class="river-tag">YOU</span>
+            <span id="playerRiver" class="river-tiles"></span>
+          </div>
+        </div>
+
+        <div class="log-box" id="logBox">対局待機中</div>
+      </div>
+
+      <div class="player-area">
+        <div class="player-bottom">
+          <div class="zone-label">
+            <span>YOU</span>
+            <span id="playerRiichiStick" style="display:none;" class="riichi-stick"></span>
+            <div class="wait-bar" id="waitBar" style="display:none;">
+              <span id="waitLabel">待ち</span>
+              <span class="wait-tiles" id="waitTiles"></span>
+            </div>
+            <div class="melds-row" id="playerMelds"></div>
+          </div>
+          <div class="action-bar" id="actionBar"></div>
+        </div>
+        <div class="hand-row" id="playerHand"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cutin" id="cutin">
+    <div class="cutin-banner" id="cutinText">リーチ！</div>
+  </div>
+
+  <div class="modal show" id="modal">
+    <div class="modal-card" id="modalCard">
+      <h1>レトロ麻雀</h1>
+      <p style="font-size:13px;color:#cbd5e1;margin:6px 0 10px;">
+        対局ルールを選択して開始してください
+      </p>
+      <div class="rule-grid">
+        <div class="rule-box">
+          <div class="rule-label">戦型</div>
+          <div class="seg-group" id="modeSelect">
+            <button class="seg-btn active" type="button" data-mode="hanchan">半荘（東1〜南4）</button>
+            <button class="seg-btn" type="button" data-mode="tonpuu">東風戦（東1〜東4）</button>
+          </div>
+        </div>
+        <div class="rule-box">
+          <div class="rule-label">赤ドラ（赤5萬・赤5筒・赤5索）</div>
+          <div class="seg-group" id="akaSelect">
+            <button class="seg-btn active" type="button" data-aka="on">あり</button>
+            <button class="seg-btn" type="button" data-aka="off">なし</button>
+          </div>
+        </div>
+      </div>
+      <div class="yaku-list">
+        ・役満: 国士無双・天和・地和・大三元・四暗刻・清老頭・字一色・緑一色・四槓子・九蓮宝燈・小四喜・大四喜<br />
+        ・高打点: 二盃口・純全帯幺九・混全帯幺九・清一色・混一色・混老頭・三色同刻・三槓子・三色同順・一気通貫・対々和・三暗刻・小三元<br />
+        ・基本役: ダブル立直・立直・一発・門前清自摸・断幺九・平和・一盃口・場風/自風役牌・嶺上開花・槍槓・海底/河底・赤ドラ
+      </div>
+      <button class="btn btn-primary" id="startBtn" type="button" style="font-size:16px;padding:10px 26px;">
+        対局開始
+      </button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+
+      const HONORS = ["東", "南", "西", "北", "白", "發", "中"];
+      const MAN_KANJI = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
+      const ALL_ROUNDS = ["東1局", "東2局", "東3局", "東4局", "南1局", "南2局", "南3局", "南4局"];
+      const AKA_CANDIDATES = [4, 13, 22];
+      const TILE_IMG_BASE = "./tiles";
+      const HONOR_FILES = ["z1", "z2", "z3", "z4", "z5", "z6", "z7"];
+      const EMBEDDED_TILE_IMAGES = {};
+
+      const state = {
+        mode: "hanchan",
+        akaDora: true,
+        roundIdx: 0,
+        oya: "p",
+        honba: 0,
+        kyotaku: 0,
+        scores: { p: 25000, c: 25000 },
+        wall: [],
+        deadWall: [],
+        rinshanDrawn: 0,
+        doraCount: 1,
+        uraRevealed: false,
+        hands: { p: [], c: [] },
+        playerDrawn: null,
+        melds: { p: [], c: [] },
+        rivers: { p: [], c: [] },
+        riichi: { p: false, c: false },
+        doubleRiichi: { p: false, c: false },
+        riichiBroken: { p: false, c: false },
+        riichiFuriten: { p: false, c: false },
+        tempFuriten: { p: false, c: false },
+        pendingRiichiDiscard: false,
+        pendingChi: null,
+        ippatsu: { p: false, c: false },
+        tenhouEligible: { p: false, c: false },
+        turn: "p",
+        phase: "idle",
+        drawnTile: null,
+        drawnActive: false,
+        lastDrawWasRinshan: false,
+        selectedIdx: -1,
+        lastDiscard: null,
+        pendingChankan: null,
+        claimOptions: null,
+        soundOn: true,
+        autoWinOnRiichi: true,
+        roundSeq: 0,
+        logs: []
+      };
+            const redMarks = {
+        hands: { p: [], c: [] },
+        melds: { p: [], c: [] },
+        rivers: { p: [], c: [] }
+      };
+
+      function getRounds() {
+        return state.mode === "tonpuu" ? ALL_ROUNDS.slice(0, 4) : ALL_ROUNDS;
+      }
+
+      function getModeLabel() {
+        return state.mode === "tonpuu" ? "東風戦" : "半荘";
+      }
+
+      function getPlayerCombinedTiles() {
+        const base = [...state.hands.p];
+        if (state.playerDrawn && typeof state.playerDrawn.tile === "number") {
+          base.push(state.playerDrawn.tile);
+        }
+        return base;
+      }
+
+      function getPlayerCombinedReds() {
+        const base = [...redMarks.hands.p];
+        if (state.playerDrawn && typeof state.playerDrawn.tile === "number") {
+          base.push({ tile: state.playerDrawn.tile, red: Boolean(state.playerDrawn.red) });
+        }
+        return base;
+      }
+
+      function mergePlayerDrawnIntoHand(sortHand = true) {
+        if (!state.playerDrawn || typeof state.playerDrawn.tile !== "number") return;
+        state.hands.p.push(state.playerDrawn.tile);
+        redMarks.hands.p.push({ tile: state.playerDrawn.tile, red: Boolean(state.playerDrawn.red) });
+        state.playerDrawn = null;
+        if (sortHand) {
+          const pairs = state.hands.p.map((t, i) => ({ t, r: Boolean(redMarks.hands.p[i]?.red) })).sort((a, b) => a.t - b.t);
+          state.hands.p = pairs.map((x) => x.t);
+          redMarks.hands.p = pairs.map((x) => ({ tile: x.t, red: x.r }));
+        }
+      }
+
+      let audioCtx = null;
+
+      function playSE(kind) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          const seq = {
+            discard: [520, 0.05],
+            select: [780, 0.03],
+            call: [660, 0.14],
+            riichi: [980, 0.22],
+            win: [880, 0.35]
+          }[kind] || [440, 0.05];
+          osc.frequency.setValueAtTime(seq[0], now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + seq[1]);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + seq[1]);
+        } catch (_) {}
+      }
+
+      function showCutin(text) {
+        const el = document.getElementById("cutin");
+        document.getElementById("cutinText").textContent = text;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 850);
+      }
+
+      function pushLog(msg) {
+        state.logs.unshift(msg);
+        if (state.logs.length > 24) state.logs.pop();
+      }
+
+      const PIN_COORDS = {
+        1: [[50, 50, 28, "#c41b1b"]],
+        2: [[50, 26, 17, "#0f46ad"], [50, 74, 17, "#0f6b2f"]],
+        3: [[27, 25, 14, "#0f46ad"], [50, 50, 14, "#c41b1b"], [73, 75, 14, "#0f6b2f"]],
+        4: [[28, 28, 15, "#0f46ad"], [72, 28, 15, "#0f6b2f"], [28, 72, 15, "#0f6b2f"], [72, 72, 15, "#0f46ad"]],
+        5: [[28, 26, 13, "#0f46ad"], [72, 26, 13, "#0f6b2f"], [50, 50, 13, "#c41b1b"], [28, 74, 13, "#0f6b2f"], [72, 74, 13, "#0f46ad"]],
+        6: [[28, 24, 12, "#0f6b2f"], [72, 24, 12, "#0f6b2f"], [28, 50, 12, "#c41b1b"], [72, 50, 12, "#c41b1b"], [28, 76, 12, "#0f6b2f"], [72, 76, 12, "#0f46ad"]],
+        7: [[26, 22, 11, "#0f6b2f"], [50, 29, 11, "#0f6b2f"], [74, 36, 11, "#0f6b2f"], [28, 60, 11, "#c41b1b"], [72, 60, 11, "#c41b1b"], [28, 82, 11, "#c41b1b"], [72, 82, 11, "#c41b1b"]],
+        8: [[28, 20, 10.5, "#0f46ad"], [72, 20, 10.5, "#0f6b2f"], [28, 40, 10.5, "#0f46ad"], [72, 40, 10.5, "#0f6b2f"], [28, 60, 10.5, "#0f46ad"], [72, 60, 10.5, "#0f6b2f"], [28, 80, 10.5, "#0f46ad"], [72, 80, 10.5, "#0f6b2f"]],
+        9: [[24, 22, 10.5, "#c41b1b"], [50, 22, 10.5, "#c41b1b"], [76, 22, 10.5, "#c41b1b"], [24, 50, 10.5, "#0f46ad"], [50, 50, 10.5, "#0f46ad"], [76, 50, 10.5, "#0f46ad"], [24, 78, 10.5, "#0f6b2f"], [50, 78, 10.5, "#0f6b2f"], [76, 78, 10.5, "#0f6b2f"]]
+      };
+
+      const SOU_COORDS = {
+        2: [[50, 14, 30, "#0f6b2f"], [50, 56, 30, "#0f6b2f"]],
+        3: [[50, 12, 28, "#c41b1b"], [27, 56, 30, "#0f6b2f"], [73, 56, 30, "#0f6b2f"]],
+        4: [[27, 14, 28, "#0f6b2f"], [73, 14, 28, "#0f46ad"], [27, 58, 28, "#0f46ad"], [73, 58, 28, "#0f6b2f"]],
+        5: [[24, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [50, 36, 28, "#c41b1b"], [24, 58, 28, "#0f46ad"], [76, 58, 28, "#0f6b2f"]],
+        6: [[24, 14, 28, "#0f6b2f"], [50, 14, 28, "#0f6b2f"], [76, 14, 28, "#0f6b2f"], [24, 58, 28, "#c41b1b"], [50, 58, 28, "#c41b1b"], [76, 58, 28, "#0f6b2f"]],
+        7: [[50, 8, 22, "#c41b1b"], [24, 36, 22, "#0f6b2f"], [50, 36, 22, "#0f6b2f"], [76, 36, 22, "#0f6b2f"], [24, 66, 24, "#0f46ad"], [50, 66, 24, "#0f6b2f"], [76, 66, 24, "#0f46ad"]],
+        8: [[24, 10, 22, "#0f6b2f"], [50, 10, 22, "#0f6b2f"], [76, 10, 22, "#0f6b2f"], [37, 39, 22, "#c41b1b"], [63, 39, 22, "#c41b1b"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f46ad"]],
+        9: [[24, 10, 22, "#c41b1b"], [50, 10, 22, "#c41b1b"], [76, 10, 22, "#c41b1b"], [24, 39, 22, "#0f6b2f"], [50, 39, 22, "#0f6b2f"], [76, 39, 22, "#0f6b2f"], [24, 68, 22, "#0f46ad"], [50, 68, 22, "#0f6b2f"], [76, 68, 22, "#0f6b2f"]]
+      };
+
+      function createPinSvg(n, isRed = false) {
+        const dots = PIN_COORDS[n] || [];
+        const parts = dots.map(([cx, cy, r, col]) => {
+          const strokeCol = isRed && n === 5 ? "#dc2626" : col;
+          return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeCol}" stroke-width="5"/>` +
+            `<circle cx="${cx}" cy="${cy}" r="${(r * 0.42).toFixed(1)}" fill="${strokeCol}"/>`;
+        });
+        return `<svg class="pip-svg" viewBox="0 0 100 100" aria-hidden="true">${parts.join("")}</svg>`;
+      }
+
+      function createSouSvg(n, isRed = false) {
+        if (n === 1) {
+          return `<svg class="pip-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="56" rx="22" ry="26" fill="#0f6b2f"/>
+            <circle cx="50" cy="27" r="14" fill="#c41b1b"/>
+            <circle cx="45" cy="24" r="3" fill="#fff"/>
+            <polygon points="50,35 44,44 56,44" fill="#f5c842"/>
+            <path d="M28 52 Q16 62 28 74 M72 52 Q84 62 72 74" stroke="#0f46ad" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="44" y="80" width="12" height="12" rx="2" fill="#0e7a33"/>
+          </svg>`;
+        }
+        const sticks = SOU_COORDS[n] || [];
+        const parts = sticks.map(([x, y, h, col]) => {
+          const stickCol = isRed && n === 5 ? "#dc2626" : col;
+          return `<rect x="${x - 6.5}" y="${y}" width="13" height="${h}" rx="3" fill="${stickCol}"/>` +
+            `<line x1="${x - 6.5}" y1="${y + h * 0.5}" x2="${x + 6.5}" y2="${y + h * 0.5}" stroke="#fbf8ef" stroke-width="2.6"/>`;
+        });
+        return `<svg class="pip-svg" viewBox="0 0 100 100" aria-hidden="true">${parts.join("")}</svg>`;
+      }
+
+      function formatTileLabel(t) {
+        if (typeof t !== "number" || t < 0 || t > 33) return "不明";
+        if (t < 9) return `${t + 1}萬`;
+        if (t < 18) return `${t - 8}筒`;
+        if (t < 27) return `${t - 17}索`;
+        return HONORS[t - 27];
+      }
+
+      function getDeadWallTile(idx) {
+        const entry = state.deadWall[idx];
+        if (!entry) return undefined;
+        return typeof entry === "object" ? entry.tile : entry;
+      }
+
+      function getTileImagePath(t, isRed, isBack) {
+        if (isBack) return EMBEDDED_TILE_IMAGES.back || `${TILE_IMG_BASE}/back.png`;
+        if (t < 9) {
+          const key = isRed && t === 4 ? "m5-red" : `m${t + 1}`;
+          return EMBEDDED_TILE_IMAGES[key] || `${TILE_IMG_BASE}/${key}.png`;
+        }
+        if (t < 18) {
+          const key = isRed && t === 13 ? "p5-red" : `p${t - 8}`;
+          return EMBEDDED_TILE_IMAGES[key] || `${TILE_IMG_BASE}/${key}.png`;
+        }
+        if (t < 27) {
+          const key = isRed && t === 22 ? "s5-red" : `s${t - 17}`;
+          return EMBEDDED_TILE_IMAGES[key] || `${TILE_IMG_BASE}/${key}.png`;
+        }
+        const key = HONOR_FILES[t - 27];
+        return EMBEDDED_TILE_IMAGES[key] || `${TILE_IMG_BASE}/${key}.png`;
+      }
+
+      function renderLegacyTileContent(div, t, isRed) {
+        if (t < 9) {
+          div.classList.add("suit-man");
+          div.innerHTML = `<span class="man-kanji">${MAN_KANJI[t]}</span><span class="man-tag">萬</span>`;
+        } else if (t < 18) {
+          div.classList.add("suit-pin");
+          div.innerHTML = createPinSvg(t - 8, isRed);
+        } else if (t < 27) {
+          div.classList.add("suit-sou");
+          div.innerHTML = createSouSvg(t - 17, isRed);
+        } else {
+          const h = t - 27;
+          const col = h === 6 ? "c-hon-red" : h === 5 ? "c-hon-green" : "c-hon-blk";
+          div.classList.add("suit-hon", col);
+          div.innerHTML = `<span class="honor-char">${HONORS[h]}</span>`;
+        }
+      }
+
+      function preloadTileImages() {
+        const keys = [];
+        for (let i = 1; i <= 9; i++) {
+          keys.push(`m${i}`, `p${i}`, `s${i}`);
+        }
+        keys.push("m5-red", "p5-red", "s5-red", ...HONOR_FILES, "back");
+        keys.forEach((key) => {
+          if (EMBEDDED_TILE_IMAGES[key]) return;
+          const img = new Image();
+          img.decoding = "async";
+          img.src = `${TILE_IMG_BASE}/${key}.png`;
+        });
+      }
+
+      function renderTile(t, opts = {}) {
+        const div = document.createElement("div");
+        const isRed = Boolean(opts.red && state.akaDora && AKA_CANDIDATES.includes(t));
+        div.className = "tile" +
+          (opts.sm ? " sm" : "") +
+          (opts.horiz ? " horiz" : "") +
+          (opts.back ? " back" : "") +
+          (isRed ? " red-dora" : "") +
+          (opts.drawnGap ? " drawn-gap" : "") +
+          (opts.selected ? " selected" : "") +
+          (opts.chiCandidate ? " chi-candidate" : "") +
+          (opts.chiPicked ? " chi-picked" : "") +
+          (opts.dimmed ? " dimmed" : "") +
+          (opts.target ? " target-claim" : "") +
+          (opts.winTile ? " win-tile" : "");
+
+        const img = document.createElement("img");
+        img.className = "tile-img";
+        img.alt = opts.back ? "牌背" : formatTileLabel(t);
+        img.decoding = "async";
+        img.loading = "eager";
+        img.src = getTileImagePath(t, isRed, Boolean(opts.back));
+
+        img.onload = () => {
+          div.classList.add("has-img");
+        };
+        img.onerror = () => {
+          img.remove();
+          if (!opts.back) {
+            renderLegacyTileContent(div, t, isRed);
+            if (isRed) {
+              const tag = document.createElement("span");
+              tag.className = "aka-tag";
+              tag.textContent = "赤";
+              div.appendChild(tag);
+            }
+          }
+        };
+
+        div.appendChild(img);
+        return div;
+      }
+
+      function fitPlayerHandRow(tileCount, hasDrawnGap) {
+        const handEl = document.getElementById("playerHand");
+        if (!handEl) return;
+        const isPortraitMobile = window.matchMedia("(orientation: portrait) and (max-width: 650px)").matches;
+        if (isPortraitMobile) {
+          handEl.style.removeProperty("--hand-tile-w");
+          handEl.style.removeProperty("--hand-tile-h");
+          handEl.style.removeProperty("--hand-gap");
+          handEl.style.removeProperty("--drawn-gap");
+          return;
+        }
+        const avail = Math.floor(handEl.getBoundingClientRect().width || handEl.clientWidth || 0);
+        if (!avail || tileCount <= 0) return;
+
+        const isCompactLandscape = window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
+        const maxW = isCompactLandscape ? 46 : 54;
+        const minW = 18;
+        const gap = tileCount >= 13 ? (isCompactLandscape ? 2 : 3) : 4;
+        const drawnGap = hasDrawnGap ? (isCompactLandscape ? 8 : 12) : 0;
+        const totalGaps = Math.max(0, tileCount - 1) * gap + drawnGap;
+        const fittedW = Math.max(minW, Math.min(maxW, Math.floor((avail - totalGaps - 4) / tileCount)));
+        const ratio = isCompactLandscape ? 1.28 : 1.36;
+        const fittedH = Math.round(fittedW * ratio);
+
+        handEl.style.setProperty("--hand-tile-w", `${fittedW}px`);
+        handEl.style.setProperty("--hand-tile-h", `${fittedH}px`);
+        handEl.style.setProperty("--hand-gap", `${gap}px`);
+        handEl.style.setProperty("--drawn-gap", `${drawnGap}px`);
+      }
+
+      function renderMelds(container, melds, isSmall) {
+        container.innerHTML = "";
+        melds.forEach((m) => {
+          const grp = document.createElement("div");
+          grp.className = "meld-group";
+          const reds = m.reds || [];
+          if (m.type === "pon" || m.type === "chi") {
+            m.tiles.forEach((t, idx) => grp.appendChild(renderTile(t, { sm: isSmall, horiz: idx === m.sideIdx, red: Boolean(reds[idx]) })));
+          } else if (m.type === "minkan" || m.type === "kakan") {
+            m.tiles.forEach((t, idx) => grp.appendChild(renderTile(t, { sm: isSmall, horiz: idx === 1, red: Boolean(reds[idx]) })));
+          } else {
+            grp.appendChild(renderTile(m.tiles[0], { sm: isSmall, back: true }));
+            grp.appendChild(renderTile(m.tiles[0], { sm: isSmall, red: Boolean(reds[1]) }));
+            grp.appendChild(renderTile(m.tiles[0], { sm: isSmall, red: Boolean(reds[2]) }));
+            grp.appendChild(renderTile(m.tiles[0], { sm: isSmall, back: true }));
+          }
+          container.appendChild(grp);
+        });
+      }
+
+      function renderDoraRow(containerId, offset, revealed) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = "";
+        for (let i = 0; i < 5; i++) {
+          const tile = getDeadWallTile(i * 2 + offset);
+          const show = revealed && i < state.doraCount && typeof tile === "number";
+          el.appendChild(renderTile(show ? tile : 0, { sm: true, back: !show }));
+        }
+      }
+
+      function getChiSelectableTiles(pickedTiles, targetTile, validPairs) {
+        const set = new Set();
+        validPairs.forEach((pair) => {
+          if (pickedTiles.length === 0) {
+            set.add(pair[0]);
+            set.add(pair[1]);
+          } else if (pickedTiles.length === 1) {
+            const p = pickedTiles[0];
+            if (pair[0] === p) set.add(pair[1]);
+            else if (pair[1] === p) set.add(pair[0]);
+          }
+        });
+        return set;
+      }
+
+      function getPlayerWaitDisplay() {
+        if (state.phase === "idle" || state.phase === "over") return { show: false };
+        const melds = state.melds.p;
+        const meldsCount = melds.length;
+        const expected13 = 14 - meldsCount * 3 - 1;
+        const isAutoRiichi = state.riichi.p && !state.pendingRiichiDiscard;
+
+        let waits = [];
+        let label = "待ち";
+
+        if (state.phase === "claim" && state.claimOptions) {
+          waits = getWaits(state.claimOptions.baseHand, meldsCount, melds);
+        } else if (state.phase === "discard" && state.turn === "p") {
+          const combined = getPlayerCombinedTiles();
+          if (combined.length === expected13) {
+            waits = getWaits(combined, meldsCount, melds);
+          } else if (combined.length === expected13 + 1) {
+            const set = new Set();
+            combined.forEach((_, idx) => {
+              const nextHand = combined.filter((__, i) => i !== idx);
+              getWaits(nextHand, meldsCount, melds).forEach((w) => set.add(w));
+            });
+            waits = [...set].sort((a, b) => a - b);
+            label = "聴牌候補";
+          }
+        } else {
+          if (state.hands.p.length === expected13) {
+            waits = getWaits(state.hands.p, meldsCount, melds);
+          }
+        }
+
+        if (!waits.length) return { show: false };
+        const winningNow = state.phase === "discard" && state.turn === "p" && typeof state.drawnTile === "number" && waits.includes(state.drawnTile);
+        return {
+          show: true,
+          autoMode: isAutoRiichi,
+          label: isAutoRiichi ? "自動/当たり" : label,
+          waits,
+          highlightTile: winningNow ? state.drawnTile : (state.phase === "claim" && state.claimOptions ? state.claimOptions.tile : -1)
+        };
+      }
+
+      function renderWaitBar() {
+        const bar = document.getElementById("waitBar");
+        const labelEl = document.getElementById("waitLabel");
+        const tilesEl = document.getElementById("waitTiles");
+        if (!bar || !labelEl || !tilesEl) return;
+
+        const info = getPlayerWaitDisplay();
+        if (!info.show) {
+          bar.style.display = "none";
+          tilesEl.innerHTML = "";
+          return;
+        }
+        bar.style.display = "inline-flex";
+        bar.classList.toggle("auto-mode", Boolean(info.autoMode));
+        labelEl.textContent = info.label;
+        tilesEl.innerHTML = "";
+        info.waits.forEach((t) => {
+          tilesEl.appendChild(renderTile(t, { sm: true, winTile: t === info.highlightTile }));
+        });
+      }
+
+      function render() {
+        const rounds = getRounds();
+        document.getElementById("roundLabel").textContent = `${getModeLabel()} ${rounds[state.roundIdx] || "終局"}`;
+        document.getElementById("wallLabel").textContent = `山: ${state.wall.length}`;
+        document.getElementById("scoreLabel").textContent = `YOU ${state.scores.p} / COM ${state.scores.c}`;
+        document.getElementById("honbaLabel").textContent = `供託: ${state.kyotaku} / 本場: ${state.honba} / 赤${state.akaDora ? "有" : "無"}`;
+
+        document.getElementById("cpuRiichiStick").style.display = state.riichi.c ? "inline-block" : "none";
+        document.getElementById("playerRiichiStick").style.display = state.riichi.p ? "inline-block" : "none";
+        renderWaitBar();
+
+        const cpuHandEl = document.getElementById("cpuHand");
+        cpuHandEl.innerHTML = "";
+        state.hands.c.forEach(() => cpuHandEl.appendChild(renderTile(0, { back: true })));
+        renderMelds(document.getElementById("cpuMelds"), state.melds.c, true);
+
+        renderDoraRow("doraTiles", 0, true);
+        renderDoraRow("uraTiles", 1, state.uraRevealed && (state.riichi.p || state.riichi.c));
+
+        const cRiverEl = document.getElementById("cpuRiver");
+        cRiverEl.innerHTML = "";
+        state.rivers.c.forEach((d, idx) => {
+          const isTarget = state.phase === "claim" && state.lastDiscard && state.lastDiscard.who === "c" && idx === state.rivers.c.length - 1;
+          cRiverEl.appendChild(renderTile(d.tile, { sm: true, horiz: d.riichi, target: isTarget, red: Boolean(d.red) }));
+        });
+
+        const pRiverEl = document.getElementById("playerRiver");
+        pRiverEl.innerHTML = "";
+        state.rivers.p.forEach((d) => pRiverEl.appendChild(renderTile(d.tile, { sm: true, horiz: d.riichi, red: Boolean(d.red) })));
+
+        const riverBox = document.getElementById("riverBox");
+        if (riverBox) riverBox.scrollTop = riverBox.scrollHeight;
+
+        document.getElementById("logBox").innerHTML = state.logs.map((l) => `<div>${l}</div>`).join("");
+
+        const hasDrawn = !state.pendingChi && state.phase === "discard" && state.turn === "p" && state.drawnActive && state.playerDrawn != null;
+        const combinedTiles = state.pendingChi
+          ? [...state.claimOptions.baseHand].sort((a, b) => a - b)
+          : getPlayerCombinedTiles();
+
+        if (state.selectedIdx >= combinedTiles.length) state.selectedIdx = -1;
+        const pHandEl = document.getElementById("playerHand");
+        pHandEl.innerHTML = "";
+
+        fitPlayerHandRow(combinedTiles.length, hasDrawn);
+
+        let selectableForChi = null;
+        if (state.pendingChi) {
+          const pickedVals = state.pendingChi.pickedIndices.map((i) => combinedTiles[i]);
+          selectableForChi = getChiSelectableTiles(pickedVals, state.pendingChi.tile, state.pendingChi.pairs);
+        }
+
+        const combinedReds = getPlayerCombinedReds();
+        combinedTiles.forEach((t, idx) => {
+          const isDrawnTile = hasDrawn && idx === state.hands.p.length;
+          let chiPicked = false;
+          let chiCandidate = false;
+          let dimmed = false;
+
+          if (state.pendingChi) {
+            if (state.pendingChi.pickedIndices.includes(idx)) {
+              chiPicked = true;
+            } else if (selectableForChi && selectableForChi.has(t)) {
+              chiCandidate = true;
+            } else {
+              dimmed = true;
+            }
+          }
+
+          const mark = !state.pendingChi && combinedReds[idx];
+          const el = renderTile(t, {
+            selected: !state.pendingChi && idx === state.selectedIdx,
+            drawnGap: isDrawnTile,
+            chiPicked,
+            chiCandidate,
+            dimmed,
+            red: Boolean(mark && mark.red)
+          });
+          el.addEventListener("click", () => onPlayerTileClick(idx));
+          pHandEl.appendChild(el);
+        });
+        renderMelds(document.getElementById("playerMelds"), state.melds.p, false);
+
+        renderActions();
+      }
+
+      function checkKokushi(hand, melds) {
+        if (!Array.isArray(melds) || !melds.every((m) => m.type === "ankan")) return false;
+        const totalTiles = hand.length + melds.length * 4;
+        if (totalTiles !== 14) return false;
+        const counts = Array(34).fill(0);
+        hand.forEach((t) => counts[t]++);
+        melds.forEach((m) => m.tiles.forEach((t) => counts[t]++));
+        const yao = [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33];
+        if (!yao.every((i) => counts[i] >= 1)) return false;
+        return yao.some((i) => counts[i] === 2);
+      }
+
+      function checkChuuren(hand, melds) {
+        if (!melds || melds.length > 0 || hand.length !== 14) return false;
+        const suits = new Set(hand.map((t) => (t < 27 ? Math.floor(t / 9) : -1)));
+        if (suits.size !== 1) return false;
+        const suit = [...suits][0];
+        if (suit < 0) return false;
+        const base = suit * 9;
+        const counts = Array(9).fill(0);
+        hand.forEach((t) => counts[t - base]++);
+        const req = [3, 1, 1, 1, 1, 1, 1, 1, 3];
+        if (!req.every((r, i) => counts[i] >= r)) return false;
+        return counts.reduce((a, b) => a + b, 0) === 14;
+      }
+
+      function findHandDecompositions(hand, meldsCount) {
+        const expectedHandLen = 14 - meldsCount * 3;
+        if (hand.length !== expectedHandLen || expectedHandLen < 2) return [];
+        const counts = Array(34).fill(0);
+        for (const t of hand) {
+          if (typeof t !== "number" || t < 0 || t > 33) return [];
+          if (++counts[t] > 4) return [];
+        }
+        const neededMentsu = 4 - meldsCount;
+        const results = [];
+
+        function dfsMentsu(arr, mentsu, acc) {
+          if (mentsu === neededMentsu) {
+            if (arr.every((c) => c === 0)) results.push(acc.slice());
+            return;
+          }
+          const idx = arr.findIndex((c) => c > 0);
+          if (idx === -1) return;
+
+          if (arr[idx] >= 3) {
+            arr[idx] -= 3;
+            acc.push({ type: "kotsu", tile: idx, concealed: true });
+            dfsMentsu(arr, mentsu + 1, acc);
+            acc.pop();
+            arr[idx] += 3;
+          }
+          if (idx < 27 && idx % 9 <= 6 && arr[idx + 1] > 0 && arr[idx + 2] > 0) {
+            arr[idx]--; arr[idx + 1]--; arr[idx + 2]--;
+            acc.push({ type: "shuntsu", start: idx, concealed: true });
+            dfsMentsu(arr, mentsu + 1, acc);
+            acc.pop();
+            arr[idx]++; arr[idx + 1]++; arr[idx + 2]++;
+          }
+        }
+
+        for (let h = 0; h < 34; h++) {
+          if (counts[h] >= 2) {
+            counts[h] -= 2;
+            dfsMentsu(counts, 0, [{ type: "pair", tile: h }]);
+            counts[h] += 2;
+          }
+        }
+        return results;
+      }
+
+      function checkAgari(hand, meldsCount, melds = []) {
+        if (!Array.isArray(hand)) return { ok: false };
+        const expectedHandLen = 14 - meldsCount * 3;
+        if (hand.length !== expectedHandLen || expectedHandLen < 2) return { ok: false };
+
+        const counts = Array(34).fill(0);
+        for (const t of hand) {
+          if (typeof t !== "number" || t < 0 || t > 33) return { ok: false };
+          if (++counts[t] > 4) return { ok: false };
+        }
+
+        if (checkKokushi(hand, melds)) return { ok: true, yakuman: ["国士無双"] };
+
+        const chitoi = meldsCount === 0 && hand.length === 14 && counts.filter((c) => c === 2).length === 7;
+        const decomps = findHandDecompositions(hand, meldsCount);
+        if (decomps.length > 0) return { ok: true, head: decomps[0][0].tile, decomps, chitoi };
+        if (chitoi) return { ok: true, chitoi: true, decomps: [] };
+        return { ok: false };
+      }
+
+      function getWaits(hand13, meldsCount, melds = []) {
+        const waits = [];
+        for (let t = 0; t < 34; t++) {
+          if (checkAgari([...hand13, t], meldsCount, melds).ok) waits.push(t);
+        }
+        return waits;
+      }
+
+      function isFuriten(who, targetTile) {
+        if (state.riichiFuriten[who] || state.tempFuriten[who]) return true;
+        const discardedSet = new Set(state.rivers[who].map((d) => d.tile));
+        if (discardedSet.has(targetTile)) return true;
+
+        const hand13 = who === "p" ? getPlayerCombinedTiles() : [...state.hands.c];
+        const meldsCount = state.melds[who].length;
+        if (hand13.length === 14 - meldsCount * 3 - 1) {
+          const waits = getWaits(hand13, meldsCount, state.melds[who]);
+          if (waits.some((w) => discardedSet.has(w))) return true;
+        }
+        return false;
+      }
+
+      function isTenpaiAfterDiscard(hand, meldsCount, discardIdx, melds = []) {
+        const nextHand = hand.filter((_, i) => i !== discardIdx);
+        return getWaits(nextHand, meldsCount, melds).length > 0;
+      }
+
+      function getRiichiDiscardIndices(who) {
+        const hand = who === "p" ? getPlayerCombinedTiles() : state.hands[who];
+        const melds = state.melds[who];
+        const meldsCount = melds.length;
+        if (state.riichi[who]) return [];
+        if (!melds.every((m) => m.type === "ankan")) return [];
+        if (hand.length !== 14 - meldsCount * 3) return [];
+        if (state.scores[who] < 1000 || state.wall.length < 4) return [];
+        const indices = [];
+        hand.forEach((_, idx) => {
+          if (isTenpaiAfterDiscard(hand, meldsCount, idx, melds)) indices.push(idx);
+        });
+        return indices;
+      }
+
+      function getAnkanCandidates(who) {
+        if (state.rinshanDrawn >= 4 || state.wall.length === 0) return [];
+        const hand = who === "p" ? getPlayerCombinedTiles() : state.hands[who];
+        const counts = Array(34).fill(0);
+        hand.forEach((t) => counts[t]++);
+        const cands = [];
+        const melds = state.melds[who];
+        for (let t = 0; t < 34; t++) {
+          if (counts[t] === 4) {
+            if (state.riichi[who]) {
+              const handBefore = hand.filter((x) => x !== t);
+              const waitsBefore = new Set(getWaits(handBefore, melds.length, melds));
+              const nextMelds = [...melds, { type: "ankan", tiles: [t, t, t, t] }];
+              const waitsAfter = new Set(getWaits(handBefore, nextMelds.length, nextMelds));
+              if (waitsBefore.size === 0 || waitsAfter.size === 0) continue;
+              if (waitsBefore.size !== waitsAfter.size) continue;
+              let same = true;
+              for (const w of waitsBefore) {
+                if (!waitsAfter.has(w)) { same = false; break; }
+              }
+              if (!same) continue;
+            }
+            cands.push(t);
+          }
+        }
+        return cands;
+      }
+
+      function getKakanCandidates(who) {
+        if (state.rinshanDrawn >= 4 || state.wall.length === 0 || state.riichi[who]) return [];
+        const hand = who === "p" ? getPlayerCombinedTiles() : state.hands[who];
+        const handSet = new Set(hand);
+        const cands = [];
+        state.melds[who].forEach((m, meldIdx) => {
+          if (m.type === "pon") {
+            const tile = m.tiles[0];
+            if (handSet.has(tile)) cands.push({ meldIdx, tile });
+          }
+        });
+        return cands;
+      }
+
+      function nextDoraTile(ind) {
+        if (ind < 27) return Math.floor(ind / 9) * 9 + ((ind % 9 + 1) % 9);
+        if (ind < 31) return 27 + ((ind - 27 + 1) % 4);
+        return 31 + ((ind - 31 + 1) % 3);
+      }
+
+      function ceil100(n) { return Math.ceil(n / 100) * 100; }
+
+      function calcBasePoints(han, fu, isOya, isTsumo) {
+        let basic;
+        if (han >= 13) basic = 8000;
+        else if (han >= 11) basic = 6000;
+        else if (han >= 8) basic = 4000;
+        else if (han >= 6) basic = 3000;
+        else if (han === 5 || (han === 4 && fu >= 40) || (han === 3 && fu >= 70)) basic = 2000;
+        else basic = Math.min(2000, fu * Math.pow(2, han + 2));
+        if (isTsumo) return isOya ? ceil100(basic * 2) * 2 : ceil100(basic * 2) + ceil100(basic);
+        return isOya ? ceil100(basic * 6) : ceil100(basic * 4);
+      }
+
+      function getScoreRank(info) {
+        if (!info) return "";
+        if (info.yakuman) {
+          const mult = Math.max(1, Math.round((info.han || 13) / 13));
+          if (mult === 2) return "ダブル役満";
+          if (mult >= 3) return `${mult}倍役満`;
+          return "役満";
+        }
+        const han = info.han || 0;
+        const fu = info.fu || 30;
+        if (han >= 13) return "数え役満";
+        if (han >= 11) return "三倍満";
+        if (han >= 8) return "倍満";
+        if (han >= 6) return "跳満";
+        if (han === 5 || (han === 4 && fu >= 40) || (han === 3 && fu >= 70)) return "満貫";
+        return `${han}翻${fu}符`;
+      }
+
+      function isYaochuuTile(t) {
+        if (t >= 27) return true;
+        const n = t % 9;
+        return n === 0 || n === 8;
+      }
+
+      function isTerminalTile(t) {
+        if (t >= 27) return false;
+        const n = t % 9;
+        return n === 0 || n === 8;
+      }
+
+      function countRedDoraForWho(who) {
+        if (!state.akaDora) return 0;
+        let cnt = 0;
+        const marks = who === "p" ? getPlayerCombinedReds() : redMarks.hands[who];
+        marks.forEach((m) => { if (m && m.red) cnt += 1; });
+        state.melds[who].forEach((m) => {
+          if (Array.isArray(m.reds)) m.reds.forEach((r) => { if (r) cnt += 1; });
+        });
+        return cnt;
+      }
+
+      function scoreHand(who, isTsumo, winningTile, opts = {}) {
+        const hand = (who === "p" ? getPlayerCombinedTiles() : [...state.hands[who]]).sort((a, b) => a - b);
+        const melds = state.melds[who];
+        const menzen = melds.every((m) => m.type === "ankan");
+        const agari = checkAgari(hand, melds.length, melds);
+        if (!agari.ok) return null;
+
+        const isOya = state.oya === who;
+        const allTiles = hand.concat(melds.flatMap((m) => m.tiles));
+        const bakaze = state.roundIdx < 4 ? 27 : 28;
+        const jikaze = isOya ? 27 : 28;
+
+        const isTenhou = isTsumo && isOya && melds.length === 0 && hand.length === 14 && state.rivers[who].length === 0 && state.tenhouEligible[who] === true;
+        const isChiihou = isTsumo && !isOya && melds.length === 0 && hand.length === 14 && state.rivers[who].length === 0 && state.tenhouEligible[who] === true;
+
+        if (isTenhou || isChiihou) {
+          const name = isTenhou ? "天和" : "地和";
+          return { yakuman: true, yaku: [`${name} (役満)`], han: 13, fu: 0, basePoints: isOya ? 48000 : 32000, winningTile };
+        }
+        if (agari.yakuman) {
+          return { yakuman: true, yaku: agari.yakuman.map((y) => `${y} (役満)`), han: 13, fu: 0, basePoints: isOya ? 48000 : 32000, winningTile };
+        }
+
+        const meldItems = melds.map((m) => {
+          if (m.type === "ankan") return { type: "kotsu", tile: m.tiles[0], concealed: true };
+          if (m.type === "minkan" || m.type === "kakan" || m.type === "pon") return { type: "kotsu", tile: m.tiles[0], concealed: false };
+          return { type: "shuntsu", start: Math.min(...m.tiles), concealed: false };
+        });
+
+        const decomps = agari.decomps || [];
+        const yakumanList = [];
+        const greenSet = new Set([19, 20, 21, 23, 25, 32]);
+        if (allTiles.every((t) => greenSet.has(t))) yakumanList.push("緑一色");
+        if (allTiles.every((t) => t >= 27)) yakumanList.push("字一色");
+        if (allTiles.every((t) => t < 27 && (t % 9 === 0 || t % 9 === 8))) yakumanList.push("清老頭");
+        if (menzen && checkChuuren(hand, melds)) yakumanList.push("九蓮宝燈");
+
+        const kanCount = melds.filter((m) => m.type === "ankan" || m.type === "minkan" || m.type === "kakan").length;
+        if (kanCount === 4) yakumanList.push("四槓子");
+
+        for (const decomp of decomps) {
+          const pairItem = decomp.find((x) => x.type === "pair");
+          const allMentsu = decomp.filter((x) => x.type !== "pair").concat(meldItems);
+
+          const sangenKotsu = allMentsu.filter((m) => m.type === "kotsu" && m.tile >= 31 && m.tile <= 33).length;
+          if (sangenKotsu === 3 && !yakumanList.includes("大三元")) yakumanList.push("大三元");
+
+          const kazeKotsu = allMentsu.filter((m) => m.type === "kotsu" && m.tile >= 27 && m.tile <= 30).length;
+          const kazePair = pairItem && pairItem.tile >= 27 && pairItem.tile <= 30;
+          if (kazeKotsu === 4 && !yakumanList.includes("大四喜")) yakumanList.push("大四喜");
+          if (kazeKotsu === 3 && kazePair && !yakumanList.includes("小四喜")) yakumanList.push("小四喜");
+
+          const ankoCount = allMentsu.filter((m) => m.type === "kotsu" && m.concealed).length;
+          const isSuankoTanki = ankoCount === 4 && !isTsumo && pairItem && pairItem.tile === winningTile;
+          if (menzen && ((ankoCount === 4 && isTsumo) || isSuankoTanki)) {
+            if (!yakumanList.includes("四暗刻")) yakumanList.push("四暗刻");
+          }
+        }
+
+        if (yakumanList.length > 0) {
+          const mult = yakumanList.length;
+          return { yakuman: true, yaku: yakumanList.map((y) => `${y} (役満)`), han: 13 * mult, fu: 0, basePoints: (isOya ? 48000 : 32000) * mult, winningTile };
+        }
+
+        const baseYaku = [];
+        let baseHan = 0;
+
+        if (state.riichi[who]) {
+          if (state.doubleRiichi[who]) {
+            baseYaku.push("ダブル立直 (2翻)"); baseHan += 2;
+          } else {
+            baseYaku.push("立直 (1翻)"); baseHan += 1;
+          }
+          if (state.ippatsu[who]) { baseYaku.push("一発 (1翻)"); baseHan += 1; }
+        }
+        if (opts.chankan) { baseYaku.push("槍槓 (1翻)"); baseHan += 1; }
+        if (opts.rinshan && isTsumo) { baseYaku.push("嶺上開花 (1翻)"); baseHan += 1; }
+        if (state.wall.length === 0) { baseYaku.push(isTsumo ? "海底撈月 (1翻)" : "河底撈魚 (1翻)"); baseHan += 1; }
+        if (isTsumo && menzen) { baseYaku.push("門前清自摸和 (1翻)"); baseHan += 1; }
+        if (allTiles.every((t) => t < 27 && t % 9 >= 1 && t % 9 <= 7)) { baseYaku.push("断幺九 (1翻)"); baseHan += 1; }
+        if (allTiles.every((t) => isYaochuuTile(t)) && allTiles.some((t) => t >= 27)) { baseYaku.push("混老頭 (2翻)"); baseHan += 2; }
+                const suits = new Set(allTiles.filter((t) => t < 27).map((t) => Math.floor(t / 9)));
+        const hasHonor = allTiles.some((t) => t >= 27);
+        if (suits.size === 1) {
+          if (hasHonor) { const h = menzen ? 3 : 2; baseYaku.push(`混一色 (${h}翻)`); baseHan += h; }
+          else { const h = menzen ? 6 : 5; baseYaku.push(`清一色 (${h}翻)`); baseHan += h; }
+        }
+
+        const yakuhaiTiles = [...new Set([bakaze, jikaze, 31, 32, 33])];
+        yakuhaiTiles.forEach((t) => {
+          if (allTiles.filter((x) => x === t).length >= 3) {
+            const label = t === bakaze && t === jikaze ? `場/自風 ${HONORS[t - 27]}`
+              : t === bakaze ? `場風 ${HONORS[t - 27]}`
+              : t === jikaze ? `自風 ${HONORS[t - 27]}`
+              : `役牌 ${HONORS[t - 27]}`;
+            baseYaku.push(`${label} (1翻)`); baseHan += 1;
+          }
+        });
+        if (kanCount === 3) { baseYaku.push("三槓子 (2翻)"); baseHan += 2; }
+
+        const doraTiles = [];
+        for (let i = 0; i < state.doraCount; i++) {
+          const ind = getDeadWallTile(i * 2);
+          if (typeof ind === "number") doraTiles.push(nextDoraTile(ind));
+          if (state.riichi[who]) {
+            const uraInd = getDeadWallTile(i * 2 + 1);
+            if (typeof uraInd === "number") doraTiles.push(nextDoraTile(uraInd));
+          }
+        }
+        const doraCnt = allTiles.reduce((sum, t) => sum + doraTiles.filter((d) => d === t).length, 0);
+        const akaCnt = countRedDoraForWho(who);
+
+        let bestResult = null;
+        if (agari.chitoi) {
+          const yaku = [...baseYaku, "七対子 (2翻)"];
+          let han = baseHan + 2;
+          if (doraCnt > 0) { yaku.push(`ドラ/裏ドラ (${doraCnt}翻)`); han += doraCnt; }
+          if (akaCnt > 0) { yaku.push(`赤ドラ (${akaCnt}翻)`); han += akaCnt; }
+          bestResult = { yakuman: false, yaku, han, fu: 25, basePoints: calcBasePoints(han, 25, isOya, isTsumo), winningTile };
+        }
+
+        decomps.forEach((decomp) => {
+          const pairItem = decomp.find((x) => x.type === "pair");
+          const handMentsu = decomp.filter((x) => x.type !== "pair");
+          const allMentsu = handMentsu.concat(meldItems);
+
+          const yaku = [...baseYaku];
+          let han = baseHan;
+
+          const sangenKotsu = allMentsu.filter((m) => m.type === "kotsu" && m.tile >= 31 && m.tile <= 33).length;
+          const sangenPair = pairItem && pairItem.tile >= 31 && pairItem.tile <= 33;
+          if (sangenKotsu === 2 && sangenPair) { yaku.push("小三元 (2翻)"); han += 2; }
+          if (allMentsu.length === 4 && allMentsu.every((m) => m.type === "kotsu")) { yaku.push("対々和 (2翻)"); han += 2; }
+          const ankoCount = allMentsu.filter((m) => m.type === "kotsu" && m.concealed).length;
+          if (ankoCount >= 3) { yaku.push("三暗刻 (2翻)"); han += 2; }
+
+          const kotsuList = allMentsu.filter((m) => m.type === "kotsu");
+          if (kotsuList.length >= 3) {
+            for (let n = 0; n < 9; n++) {
+              if (kotsuList.some((k) => k.tile === n) && kotsuList.some((k) => k.tile === n + 9) && kotsuList.some((k) => k.tile === n + 18)) {
+                yaku.push("三色同刻 (2翻)"); han += 2; break;
+              }
+            }
+          }
+
+          const shuntsuList = allMentsu.filter((m) => m.type === "shuntsu");
+          if (menzen && shuntsuList.length >= 2) {
+            const countsMap = new Map();
+            shuntsuList.forEach((s) => countsMap.set(s.start, (countsMap.get(s.start) || 0) + 1));
+            const pairs = [...countsMap.values()].filter((c) => c >= 2).length;
+            if (pairs >= 2) { yaku.push("二盃口 (3翻)"); han += 3; }
+            else if (pairs === 1) { yaku.push("一盃口 (1翻)"); han += 1; }
+          }
+
+          if (shuntsuList.length >= 3) {
+            for (let n = 0; n <= 6; n++) {
+              if (shuntsuList.some((s) => s.start === n) && shuntsuList.some((s) => s.start === n + 9) && shuntsuList.some((s) => s.start === n + 18)) {
+                const h = menzen ? 2 : 1; yaku.push(`三色同順 (${h}翻)`); han += h; break;
+              }
+            }
+            for (let suit = 0; suit < 3; suit++) {
+              const base = suit * 9;
+              if (shuntsuList.some((s) => s.start === base) && shuntsuList.some((s) => s.start === base + 3) && shuntsuList.some((s) => s.start === base + 6)) {
+                const h = menzen ? 2 : 1; yaku.push(`一気通貫 (${h}翻)`); han += h; break;
+              }
+            }
+          }
+
+          if (pairItem && allMentsu.length === 4) {
+            const pairTerm = isTerminalTile(pairItem.tile);
+            const pairHonor = pairItem.tile >= 27;
+            const mentsuAllTerm = allMentsu.every((m) => m.type === "kotsu" ? isTerminalTile(m.tile) : (m.start % 9 === 0 || m.start % 9 === 6));
+            const mentsuAllChanta = allMentsu.every((m) => m.type === "kotsu" ? isYaochuuTile(m.tile) : (m.start % 9 === 0 || m.start % 9 === 6));
+            if (pairTerm && mentsuAllTerm) {
+              const h = menzen ? 3 : 2; yaku.push(`純全帯幺九 (${h}翻)`); han += h;
+            } else if ((pairTerm || pairHonor) && mentsuAllChanta && (pairHonor || allMentsu.some((m) => m.type === "kotsu" && m.tile >= 27))) {
+              const h = menzen ? 2 : 1; yaku.push(`混全帯幺九 (${h}翻)`); han += h;
+            }
+          }
+
+          if (menzen && melds.length === 0 && shuntsuList.length === 4 && pairItem && !yakuhaiTiles.includes(pairItem.tile)) {
+            yaku.push("平和 (1翻)"); han += 1;
+          }
+
+          if (han === 0) return;
+          if (doraCnt > 0) { yaku.push(`ドラ/裏ドラ (${doraCnt}翻)`); han += doraCnt; }
+          if (akaCnt > 0) { yaku.push(`赤ドラ (${akaCnt}翻)`); han += akaCnt; }
+
+          let fu = menzen && !isTsumo ? 40 : 30;
+          if (menzen && isTsumo) fu = 30;
+          melds.forEach((m) => {
+            if (m.type === "ankan") fu += 16;
+            else if (m.type === "minkan" || m.type === "kakan") fu += 8;
+            else if (m.type === "pon") fu += 4;
+          });
+          fu = Math.min(110, Math.ceil(fu / 10) * 10);
+          const pts = calcBasePoints(han, fu, isOya, isTsumo);
+          if (!bestResult || han > bestResult.han || (han === bestResult.han && pts > bestResult.basePoints)) {
+            bestResult = { yakuman: false, yaku, han, fu, basePoints: pts, winningTile };
+          }
+        });
+        return bestResult;
+      }
+
+      function scoreHandWithCandidate(who, candidateHand, isTsumo, winningTile, opts = {}) {
+        const saved = state.hands[who];
+        const savedDrawn = state.playerDrawn;
+        state.hands[who] = candidateHand;
+        if (who === "p") state.playerDrawn = null;
+        const res = scoreHand(who, isTsumo, winningTile, opts);
+        state.hands[who] = saved;
+        state.playerDrawn = savedDrawn;
+        return res;
+      }
+
+      function canPon(hand, tile) { return hand.filter((x) => x === tile).length >= 2; }
+      function canMinkan(hand, tile) { return hand.filter((x) => x === tile).length >= 3; }
+
+      function canChi(hand, tile) {
+        if (tile >= 27) return [];
+        const suit = Math.floor(tile / 9);
+        const n = tile % 9;
+        const opts = [];
+        if (n >= 2 && hand.includes(tile - 2) && hand.includes(tile - 1)) opts.push([tile - 2, tile - 1]);
+        if (n >= 1 && n <= 7 && hand.includes(tile - 1) && hand.includes(tile + 1)) opts.push([tile - 1, tile + 1]);
+        if (n <= 6 && hand.includes(tile + 1) && hand.includes(tile + 2)) opts.push([tile + 1, tile + 2]);
+        return opts.filter((pair) => pair.every((x) => Math.floor(x / 9) === suit));
+      }
+
+      function addActionBtn(bar, text, cls, onClick) {
+        const b = document.createElement("button");
+        b.className = `btn ${cls || ""}`.trim();
+        b.textContent = text;
+        b.onclick = onClick;
+        bar.appendChild(b);
+      }
+
+      function renderActions() {
+        const bar = document.getElementById("actionBar");
+        bar.innerHTML = "";
+        if (state.phase === "idle" || state.phase === "over") return;
+
+        if (state.phase === "chankan" && state.pendingChankan) {
+          const pc = state.pendingChankan;
+          addActionBtn(bar, "槍槓ロン！", "btn-primary btn-pulse", () => {
+            state.pendingChankan = null;
+            state.playerDrawn = null;
+            state.hands.p = [...pc.defenderBaseHand, pc.tile].sort((a, b) => a - b);
+            redMarks.hands.p.push({ tile: pc.tile, red: Boolean(pc.red) });
+            doWin("p", pc.actor, false, pc.winInfo);
+          });
+          addActionBtn(bar, "スルー", "", () => {
+            const { actor, meldIdx, tile, red } = pc;
+            state.pendingChankan = null;
+            state.tempFuriten.p = true;
+            if (state.riichi.p) state.riichiFuriten.p = true;
+            executeKakanAfterChankan(actor, meldIdx, tile, red);
+          });
+          return;
+        }
+
+        if (state.phase === "discard" && state.turn === "p") {
+          const winCheck = scoreHand("p", true, state.drawnTile, { rinshan: state.lastDrawWasRinshan });
+          if (winCheck) addActionBtn(bar, "ツモ！", "btn-primary btn-pulse", () => doWin("p", "c", true, winCheck));
+
+          if (state.pendingRiichiDiscard) {
+            const validIndices = getRiichiDiscardIndices("p");
+            if (state.selectedIdx >= 0 && validIndices.includes(state.selectedIdx)) {
+              addActionBtn(bar, "リーチ打牌", "btn-gold", () => discardTile("p", state.selectedIdx, true));
+            }
+            addActionBtn(bar, "取消", "", () => { state.pendingRiichiDiscard = false; render(); });
+            return;
+          }
+
+          getAnkanCandidates("p").forEach((tile) => addActionBtn(bar, `暗槓(${formatTileLabel(tile)})`, "btn-gold", () => doAnkan("p", tile)));
+          getKakanCandidates("p").forEach(({ meldIdx, tile }) => addActionBtn(bar, `加槓(${formatTileLabel(tile)})`, "btn-gold", () => doKakan("p", meldIdx, tile)));
+          const riichiIndices = getRiichiDiscardIndices("p");
+          if (riichiIndices.length > 0) addActionBtn(bar, "リーチ", "btn-gold", () => beginRiichiSelection("p", riichiIndices));
+          if (!state.riichi.p && state.selectedIdx >= 0) addActionBtn(bar, "打牌", "", () => discardTile("p", state.selectedIdx, false));
+          return;
+        }
+
+        if (state.phase === "claim" && state.claimOptions) {
+          const opt = state.claimOptions;
+          if (state.pendingChi) {
+            if (state.pendingChi.pickedIndices.length === 2) {
+              const displayHand = [...opt.baseHand].sort((a, b) => a - b);
+              const pair = state.pendingChi.pickedIndices.map((i) => displayHand[i]);
+              addActionBtn(bar, `この2枚でチー(${formatTileLabel(pair[0])}${formatTileLabel(pair[1])})`, "btn-primary btn-pulse", () => {
+                state.pendingChi = null;
+                doChi("p", opt.tile, pair);
+              });
+            }
+            addActionBtn(bar, "取消", "", () => { state.pendingChi = null; render(); });
+            return;
+          }
+          if (opt.ron) addActionBtn(bar, "ロン！", "btn-primary btn-pulse", () => doWin("p", "c", false, opt.ron));
+          if (opt.pon) addActionBtn(bar, "ポン", "btn-gold", () => doPon("p", opt.tile));
+          if (opt.chi?.length) {
+            addActionBtn(bar, "チー", "btn-gold", () => {
+              state.pendingChi = { tile: opt.tile, pairs: opt.chi, pickedIndices: [] };
+              playSE("select");
+              pushLog(`チーする牌（${formatTileLabel(opt.tile)}と組む2枚）を手牌からタップしてください`);
+              render();
+            });
+          }
+          if (opt.kan) addActionBtn(bar, "カン", "btn-gold", () => doMinkan("p", opt.tile));
+          addActionBtn(bar, "スルー", "", () => {
+            if (opt.ron) { state.tempFuriten.p = true; if (state.riichi.p) state.riichiFuriten.p = true; }
+            const discarder = state.lastDiscard ? state.lastDiscard.who : "c";
+            restoreHandBeforeClaim("p");
+            state.claimOptions = null;
+            state.pendingChi = null;
+            if (state.wall.length === 0) return endRound("流局", "山牌がなくなりました。");
+            startTurn(discarder === "p" ? "c" : "p");
+          });
+        }
+      }
+
+      function onPlayerTileClick(idx) {
+        if (state.phase === "claim" && state.pendingChi && state.claimOptions) {
+          const displayHand = [...state.claimOptions.baseHand].sort((a, b) => a - b);
+          const picked = state.pendingChi.pickedIndices;
+          const pos = picked.indexOf(idx);
+          if (pos >= 0) { picked.splice(pos, 1); playSE("select"); render(); return; }
+          if (picked.length >= 2) return;
+          const pickedVals = picked.map((i) => displayHand[i]);
+          const selectable = getChiSelectableTiles(pickedVals, state.pendingChi.tile, state.pendingChi.pairs);
+          if (!selectable.has(displayHand[idx])) return;
+          picked.push(idx);
+          playSE("select");
+          render();
+          return;
+        }
+        if (state.phase !== "discard" || state.turn !== "p") return;
+        if (state.riichi.p && !state.pendingRiichiDiscard) return;
+
+        if (state.pendingRiichiDiscard) {
+          const validIndices = getRiichiDiscardIndices("p");
+          if (!validIndices.includes(idx)) { pushLog("リーチ宣言は聴牌を維持する打牌のみ選択できます"); render(); return; }
+          discardTile("p", idx, true);
+          return;
+        }
+        if (state.selectedIdx === idx) discardTile("p", idx, false);
+        else { state.selectedIdx = idx; playSE("select"); render(); }
+      }
+
+      function beginRiichiSelection(who, validIndices) {
+        state.pendingRiichiDiscard = true;
+        if (!validIndices.includes(state.selectedIdx)) state.selectedIdx = validIndices[0];
+        playSE("select");
+        pushLog("リーチする捨て牌を選んでください");
+        render();
+      }
+
+      function commitRiichi(who) {
+        if (state.scores[who] < 1000) return false;
+        const isDouble = state.rivers[who].length === 0 && state.melds[who].length === 0 && !state.riichiBroken[who];
+        state.scores[who] -= 1000;
+        state.kyotaku += 1;
+        state.riichi[who] = true;
+        state.doubleRiichi[who] = isDouble;
+        state.ippatsu[who] = true;
+        state.tenhouEligible = { p: false, c: false };
+        state.pendingRiichiDiscard = false;
+        playSE("riichi");
+        showCutin(isDouble ? "ダブルリーチ！" : "リーチ！");
+        pushLog(`${who === "p" ? "YOU" : "COM"}が${isDouble ? "ダブルリーチ" : "リーチ"}宣言`);
+        return true;
+      }
+
+      function discardTile(who, idx, riichiFlag) {
+        if (riichiFlag && !state.riichi[who]) {
+          const valid = getRiichiDiscardIndices(who);
+          if (!valid.includes(idx)) { state.pendingRiichiDiscard = false; render(); return; }
+          if (!commitRiichi(who)) return;
+        }
+
+        state.tenhouEligible[who] = false;
+        state.tempFuriten[who] = false;
+        state.lastDrawWasRinshan = false;
+        if (who === "p") { state.pendingRiichiDiscard = false; state.drawnActive = false; }
+
+        let tile;
+        let isRed = false;
+
+        if (who === "p" && state.playerDrawn != null) {
+          const handLen = state.hands.p.length;
+          if (idx === handLen) {
+            tile = state.playerDrawn.tile;
+            isRed = Boolean(state.playerDrawn.red);
+            state.playerDrawn = null;
+          } else {
+            tile = state.hands.p.splice(idx, 1)[0];
+            const mark = redMarks.hands.p.splice(idx, 1)[0];
+            isRed = Boolean(mark && mark.red);
+            mergePlayerDrawnIntoHand(true);
+          }
+        } else {
+          const hand = state.hands[who];
+          tile = hand.splice(idx, 1)[0];
+          const mark = redMarks.hands[who].splice(idx, 1)[0];
+          isRed = Boolean(mark && mark.red);
+          const pairs = hand.map((t, i) => ({ t, r: Boolean(redMarks.hands[who][i]?.red) })).sort((a, b) => a.t - b.t);
+          state.hands[who] = pairs.map((x) => x.t);
+          redMarks.hands[who] = pairs.map((x) => ({ tile: x.t, red: x.r }));
+        }
+
+        state.selectedIdx = -1;
+        state.rivers[who].push({ tile, riichi: Boolean(riichiFlag), red: isRed });
+        state.lastDiscard = { who, tile, red: isRed };
+        playSE("discard");
+
+        const opp = who === "p" ? "c" : "p";
+        if (opp === "p") {
+          const baseHand = [...state.hands.p];
+          const baseMarks = [...redMarks.hands.p];
+          const testHand = [...baseHand, tile];
+          const furiten = isFuriten("p", tile);
+          const rawRon = scoreHandWithCandidate("p", testHand, false, tile);
+          const ron = furiten ? null : rawRon;
+          if (rawRon && furiten) pushLog(`フリテンのため ${formatTileLabel(tile)} はロン不可`);
+
+          if (state.riichi.p && ron && state.autoWinOnRiichi) {
+            state.hands.p = testHand;
+            redMarks.hands.p = [...baseMarks, { tile, red: isRed }];
+            return doWin("p", "c", false, ron);
+          }
+
+          const pon = !state.riichi.p && canPon(baseHand, tile);
+          const chi = !state.riichi.p && who === "c" ? canChi(baseHand, tile) : [];
+          const kan = !state.riichi.p && canMinkan(baseHand, tile);
+
+          if (ron || pon || chi.length || kan) {
+            state.hands.p = testHand;
+            redMarks.hands.p = [...baseMarks, { tile, red: isRed }];
+            state.claimOptions = { tile, red: isRed, baseHand, baseMarks, ron, pon, chi, kan };
+            state.pendingChi = null;
+            state.phase = "claim";
+            render();
+            return;
+          }
+        } else {
+          const baseHand = [...state.hands.c];
+          const testHand = [...baseHand, tile];
+          const furiten = isFuriten("c", tile);
+          const ron = furiten ? null : scoreHandWithCandidate("c", testHand, false, tile);
+          if (ron) {
+            state.hands.c = testHand;
+            redMarks.hands.c.push({ tile, red: isRed });
+            return doWin("c", "p", false, ron);
+          }
+          if (!state.riichi.c && state.wall.length > 0) {
+            if (canMinkan(baseHand, tile) && state.melds.c.length < 3 && Math.random() < 0.35) {
+              state.claimOptions = { tile, red: isRed, baseHand };
+              return doMinkan("c", tile);
+            }
+            if (canPon(baseHand, tile) && (tile >= 31 || Math.random() < 0.45)) {
+              state.claimOptions = { tile, red: isRed, baseHand };
+              return doPon("c", tile);
+            }
+            const chiOpts = canChi(baseHand, tile);
+            if (chiOpts.length > 0 && tile < 27 && Math.random() < 0.3) {
+              state.claimOptions = { tile, red: isRed, baseHand };
+              return doChi("c", tile, chiOpts[0]);
+            }
+          }
+        }
+
+        if (!riichiFlag) state.ippatsu[who] = false;
+        if (state.wall.length === 0) return endRound("流局", "山牌がなくなりました。");
+        startTurn(opp);
+      }
+
+      function restoreHandBeforeClaim(who) {
+        if (state.claimOptions && Array.isArray(state.claimOptions.baseHand)) {
+          state.hands[who] = [...state.claimOptions.baseHand].sort((a, b) => a - b);
+          if (Array.isArray(state.claimOptions.baseMarks)) redMarks.hands[who] = [...state.claimOptions.baseMarks];
+        }
+      }
+
+      function removeTilesFromHandWithReds(who, tilesToRemove) {
+        if (who === "p") mergePlayerDrawnIntoHand(false);
+        const hand = [...state.hands[who]];
+        const marks = [...redMarks.hands[who]];
+        const removedReds = [];
+        for (const t of tilesToRemove) {
+          const idx = hand.indexOf(t);
+          if (idx >= 0) {
+            hand.splice(idx, 1);
+            const m = marks.splice(idx, 1)[0];
+            removedReds.push(Boolean(m && m.red));
+          }
+        }
+        state.hands[who] = hand;
+        redMarks.hands[who] = marks;
+        return removedReds;
+      }
+
+      function finalizeMeld(who, meldObj, cutinText, logText) {
+        restoreHandBeforeClaim(who);
+        state.tenhouEligible = { p: false, c: false };
+        state.riichiBroken = { p: true, c: true };
+        state.rivers[who === "p" ? "c" : "p"].pop();
+        const pairs = state.hands[who].map((t, i) => ({ t, r: Boolean(redMarks.hands[who][i]?.red) })).sort((a, b) => a.t - b.t);
+        state.hands[who] = pairs.map((x) => x.t);
+        redMarks.hands[who] = pairs.map((x) => ({ tile: x.t, red: x.r }));
+        state.melds[who].push(meldObj);
+        state.ippatsu = { p: false, c: false };
+        state.claimOptions = null;
+        state.pendingChi = null;
+        if (who === "p") { state.drawnActive = false; state.playerDrawn = null; }
+        state.selectedIdx = -1;
+        state.turn = who;
+        state.phase = "discard";
+        playSE("call");
+        showCutin(cutinText);
+        pushLog(logText);
+      }
+
+      function doPon(who, tile) {
+        const targetRed = Boolean(state.claimOptions?.red);
+        restoreHandBeforeClaim(who);
+        const r = removeTilesFromHandWithReds(who, [tile, tile]);
+        state.claimOptions = { baseHand: [...state.hands[who]], baseMarks: [...redMarks.hands[who]] };
+        finalizeMeld(who, { type: "pon", tiles: [tile, tile, tile], reds: [targetRed, r[0], r[1]], sideIdx: 0 }, "ポン！", `${who === "p" ? "YOU" : "COM"}がポン`);
+        render();
+        if (who === "c") scheduleCpuDiscard();
+      }
+
+      function doChi(who, tile, pair) {
+        const targetRed = Boolean(state.claimOptions?.red);
+        restoreHandBeforeClaim(who);
+        const r = removeTilesFromHandWithReds(who, pair);
+        state.claimOptions = { baseHand: [...state.hands[who]], baseMarks: [...redMarks.hands[who]] };
+        const combined = [{ t: tile, red: targetRed }, { t: pair[0], red: r[0] }, { t: pair[1], red: r[1] }].sort((a, b) => a.t - b.t);
+        finalizeMeld(who, { type: "chi", tiles: combined.map((x) => x.t), reds: combined.map((x) => x.red), sideIdx: 0 }, "チー！", `${who === "p" ? "YOU" : "COM"}がチー`);
+        render();
+        if (who === "c") scheduleCpuDiscard();
+      }
+
+      function drawRinshanAndCheck(who) {
+        const rinshanIdx = 13 - state.rinshanDrawn;
+        const entry = state.deadWall[rinshanIdx];
+        if (!entry || state.wall.length === 0) return endRound("流局", "嶺上牌・山牌がなくなりました。");
+        const rinshan = typeof entry === "object" ? entry.tile : entry;
+        state.wall.pop();
+        state.rinshanDrawn += 1;
+        state.doraCount = Math.min(5, state.doraCount + 1);
+        state.lastDrawWasRinshan = true;
+
+        const isRed = Boolean(state.akaDora && typeof entry === "object" && entry.red);
+        state.drawnTile = rinshan;
+
+        if (who === "p") {
+          state.playerDrawn = { tile: rinshan, red: isRed };
+          state.drawnActive = true;
+        } else {
+          state.hands.c.push(rinshan);
+          redMarks.hands.c.push({ tile: rinshan, red: isRed });
+          const pairs = state.hands.c.map((t, i) => ({ t, r: Boolean(redMarks.hands.c[i]?.red) })).sort((a, b) => a.t - b.t);
+          state.hands.c = pairs.map((x) => x.t);
+          redMarks.hands.c = pairs.map((x) => ({ tile: x.t, red: x.r }));
+        }
+
+        const win = scoreHand(who, true, rinshan, { rinshan: true });
+        if (who === "c" && win) return doWin("c", "p", true, win);
+        if (who === "p" && state.riichi.p && win && state.autoWinOnRiichi) return doWin("p", "c", true, win);
+        render();
+        if (who === "c") scheduleCpuDiscard();
+      }
+
+      function doMinkan(who, tile) {
+        const targetRed = Boolean(state.claimOptions?.red);
+        restoreHandBeforeClaim(who);
+        const r = removeTilesFromHandWithReds(who, [tile, tile, tile]);
+        state.claimOptions = { baseHand: [...state.hands[who]], baseMarks: [...redMarks.hands[who]] };
+        finalizeMeld(who, { type: "minkan", tiles: [tile, tile, tile, tile], reds: [r[0], targetRed, r[1], r[2]] }, "カン！", `${who === "p" ? "YOU" : "COM"}がカン`);
+        drawRinshanAndCheck(who);
+      }
+
+      function doAnkan(who, tile) {
+        const r = removeTilesFromHandWithReds(who, [tile, tile, tile, tile]);
+        const pairs = state.hands[who].map((t, i) => ({ t, r: Boolean(redMarks.hands[who][i]?.red) })).sort((a, b) => a.t - b.t);
+        state.hands[who] = pairs.map((x) => x.t);
+        redMarks.hands[who] = pairs.map((x) => ({ tile: x.t, red: x.r }));
+        state.melds[who].push({ type: "ankan", tiles: [tile, tile, tile, tile], reds: r });
+        state.tenhouEligible = { p: false, c: false };
+        state.ippatsu = { p: false, c: false };
+        if (who === "p") { state.drawnActive = false; state.playerDrawn = null; }
+        state.selectedIdx = -1;
+        state.phase = "discard";
+        playSE("call");
+        showCutin("暗槓！");
+        pushLog(`${who === "p" ? "YOU" : "COM"}が暗槓（${formatTileLabel(tile)}）`);
+        drawRinshanAndCheck(who);
+      }
+
+      function executeKakanAfterChankan(who, meldIdx, tile, targetRed = false) {
+        const r = removeTilesFromHandWithReds(who, [tile]);
+        const pairs = state.hands[who].map((t, i) => ({ t, r: Boolean(redMarks.hands[who][i]?.red) })).sort((a, b) => a.t - b.t);
+        state.hands[who] = pairs.map((x) => x.t);
+        redMarks.hands[who] = pairs.map((x) => ({ tile: x.t, red: x.r }));
+        const meld = state.melds[who][meldIdx];
+        if (meld && meld.type === "pon") {
+          const prevReds = meld.reds || [false, false, false];
+          meld.type = "kakan";
+          meld.tiles = [tile, tile, tile, tile];
+          meld.reds = [prevReds[0], prevReds[1], prevReds[2], Boolean(r[0] || targetRed)];
+        }
+        state.tenhouEligible = { p: false, c: false };
+        state.ippatsu = { p: false, c: false };
+        if (who === "p") { state.drawnActive = false; state.playerDrawn = null; }
+        state.selectedIdx = -1;
+        state.phase = "discard";
+        playSE("call");
+        showCutin("加槓！");
+        pushLog(`${who === "p" ? "YOU" : "COM"}が加槓（${formatTileLabel(tile)}）`);
+        drawRinshanAndCheck(who);
+      }
+
+      function doKakan(who, meldIdx, tile) {
+        const opp = who === "p" ? "c" : "p";
+        const oppBase = [...state.hands[opp]];
+        const oppTest = [...oppBase, tile];
+        const furiten = isFuriten(opp, tile);
+        const winInfo = furiten ? null : scoreHandWithCandidate(opp, oppTest, false, tile, { chankan: true });
+        const meld = state.melds[who][meldIdx];
+        const red = Boolean(meld?.reds?.some(Boolean));
+
+        if (winInfo) {
+          if (opp === "c" || (opp === "p" && state.riichi.p && state.autoWinOnRiichi)) {
+            state.hands[opp] = oppTest;
+            redMarks.hands[opp].push({ tile, red });
+            return doWin(opp, who, false, winInfo);
+          }
+          state.pendingChankan = { actor: who, meldIdx, tile, red, defenderBaseHand: oppBase, winInfo };
+          state.phase = "chankan";
+          render();
+          return;
+        }
+        executeKakanAfterChankan(who, meldIdx, tile, red);
+      }
+
+      function openModal(html, btnText, onNext) {
+        const modal = document.getElementById("modal");
+        const card = document.getElementById("modalCard");
+        card.innerHTML = `${html}<button class="btn btn-primary" id="modalNextBtn" type="button" style="font-size:15px;padding:8px 22px;">${btnText}</button>`;
+        modal.classList.add("show");
+        document.getElementById("modalNextBtn").onclick = () => { modal.classList.remove("show"); onNext(); };
+      }
+
+      function isFinalRoundReached() {
+        const rounds = getRounds();
+        return state.scores.p < 0 || state.scores.c < 0 || state.roundIdx >= rounds.length - 1;
+      }
+
+      function advanceRound(keepOya) {
+        if (isFinalRoundReached()) return showFinalResult();
+        if (keepOya) { state.honba += 1; }
+        else { state.roundIdx += 1; state.oya = state.oya === "p" ? "c" : "p"; state.honba = 0; }
+        initRound();
+      }
+
+      function doWin(winner, loser, isTsumo, info) {
+        if (!isTsumo && state.rivers[loser].length > 0) state.rivers[loser].pop();
+        if (winner === "p") mergePlayerDrawnIntoHand(true);
+
+        const winTile = info.winningTile;
+        const winTileLabel = formatTileLabel(winTile);
+        const winnerPairs = state.hands[winner].map((t, i) => ({ t, red: Boolean(redMarks.hands[winner][i]?.red) })).sort((a, b) => a.t - b.t);
+        const winnerMelds = state.melds[winner];
+        const rankLabel = getScoreRank(info);
+        const isManganOrLower = !info.yakuman && (rankLabel === "満貫" || rankLabel.endsWith("翻" + (info.fu || 30) + "符"));
+
+        state.claimOptions = null; state.pendingChi = null; state.pendingChankan = null;
+        state.pendingRiichiDiscard = false; state.drawnActive = false; state.phase = "over";
+        state.roundSeq += 1;
+        if (state.riichi[winner]) state.uraRevealed = true;
+
+        playSE("win");
+        showCutin(info.yakuman ? `${rankLabel}！` : (isTsumo ? "ツモ！" : "ロン！"));
+        pushLog(`${winner === "p" ? "YOU" : "COM"} ${isTsumo ? "ツモ" : "ロン"} [${rankLabel}]（当たり牌: ${winTileLabel}）`);
+
+        const pts = info.basePoints + state.honba * 300;
+        state.scores[winner] += pts + state.kyotaku * 1000;
+        state.scores[loser] -= pts;
+        state.kyotaku = 0;
+
+        const isEnd = isFinalRoundReached();
+        openModal(`
+          <div class="win-title-row">
+            <h2>${winner === "p" ? "YOU" : "COM"} ${isTsumo ? "ツモ和了" : "ロン和了"}！</h2>
+            <span class="rank-badge${isManganOrLower ? " mangan" : ""}">${rankLabel}</span>
+          </div>
+          <div class="win-showcase">
+            <div class="win-tile-tag"><span>当たり牌（${winTileLabel}）</span><div id="winTileSlot"></div></div>
+          </div>
+          <div class="win-hand-preview" id="winHandPreview"></div>
+          <div class="yaku-list">
+            ${info.yaku.map((y) => `・${y}`).join("<br />")}
+            ${info.fu ? `<br />・${info.fu}符` : ""}
+            <hr style="border-color:#334155;" />
+            <strong>打点ランク: ${rankLabel} ／ 移動点数: ${pts}点</strong>（本場 ${state.honba}）
+          </div>
+        `, isEnd ? "最終結果へ" : "次の局へ", () => advanceRound(winner === state.oya));
+
+        if (typeof winTile === "number") {
+          const winRed = Boolean(winnerPairs.find((x) => x.t === winTile && x.red));
+          document.getElementById("winTileSlot").appendChild(renderTile(winTile, { winTile: true, red: winRed }));
+        }
+        const previewEl = document.getElementById("winHandPreview");
+        let highlightedOne = false;
+        winnerPairs.forEach((p) => {
+          const mark = !highlightedOne && p.t === winTile;
+          if (mark) highlightedOne = true;
+          previewEl.appendChild(renderTile(p.t, { sm: true, winTile: mark, red: p.red }));
+        });
+        if (winnerMelds.length > 0) {
+          const meldsWrap = document.createElement("div");
+          meldsWrap.className = "melds-row";
+          meldsWrap.style.marginLeft = "6px";
+          renderMelds(meldsWrap, winnerMelds, true);
+          previewEl.appendChild(meldsWrap);
+        }
+        render();
+      }
+
+      function endRound(title, reason) {
+        mergePlayerDrawnIntoHand(true);
+        state.claimOptions = null; state.pendingChi = null; state.pendingChankan = null;
+        state.pendingRiichiDiscard = false; state.drawnActive = false; state.phase = "over";
+        state.roundSeq += 1;
+
+        const pTenpai = getWaits(state.hands.p, state.melds.p.length, state.melds.p).length > 0;
+        const cTenpai = getWaits(state.hands.c, state.melds.c.length, state.melds.c).length > 0;
+        let payMsg = "ノーテン同士（移動なし）";
+        if (pTenpai && !cTenpai) { state.scores.p += 1500; state.scores.c -= 1500; payMsg = "YOU聴牌 → COMから1500点移動"; }
+        else if (!pTenpai && cTenpai) { state.scores.c += 1500; state.scores.p -= 1500; payMsg = "COM聴牌 → YOUから1500点移動"; }
+
+        const oyaTenpai = state.oya === "p" ? pTenpai : cTenpai;
+        state.honba += 1;
+        pushLog(`${title}: ${payMsg}（親${oyaTenpai ? "継続" : "流れ"}）`);
+
+        const isEnd = isFinalRoundReached();
+        openModal(`<h2>${title}</h2><p style="font-size:14px;color:#cbd5e1;">${reason}<br />${payMsg}</p>`, isEnd ? "最終結果へ" : "次の局へ", () => advanceRound(oyaTenpai));
+        render();
+      }
+
+      function showFinalResult() {
+        const diff = state.scores.p - state.scores.c;
+        const verdict = diff > 0 ? "YOUの勝利！" : diff < 0 ? "COMの勝利" : "引き分け";
+        openModal(`<h1>${getModeLabel()}終了 — ${verdict}</h1><div class="yaku-list">YOU: ${state.scores.p}点<br />COM: ${state.scores.c}点</div>`, "タイトルへ戻る", openStartMenu);
+      }
+
+      function scheduleCpuDiscard() {
+        const seqAtStart = state.roundSeq;
+        setTimeout(() => {
+          if (state.roundSeq !== seqAtStart || state.phase !== "discard" || state.turn !== "c") return;
+          const hand = state.hands.c;
+          const validRiichi = getRiichiDiscardIndices("c");
+          const doRiichi = validRiichi.length > 0 && state.wall.length > 24 && Math.random() < 0.25;
+          let pickIdx = hand.length - 1;
+          if (doRiichi) pickIdx = validRiichi[Math.floor(Math.random() * validRiichi.length)];
+          else {
+            let bestScore = -999;
+            hand.forEach((t, i) => {
+              let s = -hand.filter((x) => x === t).length * 20;
+              if (redMarks.hands.c[i]?.red) s -= 25;
+              if (t >= 27) s += 15;
+              else if (t % 9 === 0 || t % 9 === 8) s += 8;
+              if (s > bestScore) { bestScore = s; pickIdx = i; }
+            });
+          }
+          discardTile("c", pickIdx, doRiichi);
+        }, 420);
+      }
+
+      function startTurn(who) {
+        state.turn = who; state.phase = "discard"; state.lastDrawWasRinshan = false;
+        const seqAtStart = state.roundSeq;
+        const entry = state.wall.pop();
+        if (!entry) return endRound("流局", "山牌がなくなりました。");
+
+        const tile = entry.tile;
+        state.drawnTile = tile;
+
+        if (who === "p") {
+          state.playerDrawn = { tile, red: Boolean(entry.red) };
+          state.drawnActive = true;
+        } else {
+          state.hands.c.push(tile);
+          redMarks.hands.c.push({ tile, red: Boolean(entry.red) });
+          const pairs = state.hands.c.map((t, i) => ({ t, r: Boolean(redMarks.hands.c[i]?.red) })).sort((a, b) => a.t - b.t);
+          state.hands.c = pairs.map((x) => x.t);
+          redMarks.hands.c = pairs.map((x) => ({ tile: x.t, red: x.r }));
+        }
+
+        state.selectedIdx = -1;
+        render();
+
+        if (who === "p" && state.riichi.p && !state.pendingRiichiDiscard) {
+          const win = scoreHand("p", true, tile);
+          if (win && !state.autoWinOnRiichi) return;
+          setTimeout(() => {
+            if (state.roundSeq !== seqAtStart || state.phase !== "discard" || state.turn !== "p" || !state.riichi.p || state.pendingRiichiDiscard) return;
+            if (win && state.autoWinOnRiichi) return doWin("p", "c", true, win);
+            const tsumoIdx = state.playerDrawn != null ? state.hands.p.length : state.hands.p.length - 1;
+            discardTile("p", tsumoIdx, false);
+          }, 420);
+          return;
+        }
+
+        if (who === "c") {
+          setTimeout(() => {
+            if (state.roundSeq !== seqAtStart || state.phase !== "discard" || state.turn !== "c") return;
+            const win = scoreHand("c", true, tile);
+            if (win) return doWin("c", "p", true, win);
+            const ankanCands = getAnkanCandidates("c");
+            if (ankanCands.length > 0 && Math.random() < 0.6) return doAnkan("c", ankanCands[0]);
+            const kakanCands = getKakanCandidates("c");
+            if (kakanCands.length > 0 && Math.random() < 0.5) return doKakan("c", kakanCands[0].meldIdx, kakanCands[0].tile);
+            scheduleCpuDiscard();
+          }, 420);
+        }
+      }
+
+      function initRound() {
+        preloadTileImages();
+        state.roundSeq += 1;
+        const deck = [];
+        for (let t = 0; t < 34; t++) {
+          for (let k = 0; k < 4; k++) {
+            const isRed = state.akaDora && AKA_CANDIDATES.includes(t) && k === 0;
+            deck.push({ tile: t, red: isRed });
+          }
+        }
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        state.deadWall = deck.splice(0, 14);
+        state.rinshanDrawn = 0; state.wall = deck; state.doraCount = 1; state.uraRevealed = false;
+
+        const pDeal = deck.splice(0, 13).sort((a, b) => a.tile - b.tile);
+        const cDeal = deck.splice(0, 13).sort((a, b) => a.tile - b.tile);
+        state.hands.p = pDeal.map((x) => x.tile); state.hands.c = cDeal.map((x) => x.tile);
+        redMarks.hands.p = pDeal.map((x) => ({ tile: x.tile, red: x.red }));
+        redMarks.hands.c = cDeal.map((x) => ({ tile: x.tile, red: x.red }));
+        state.playerDrawn = null;
+
+        state.melds = { p: [], c: [] }; state.rivers = { p: [], c: [] };
+        state.riichi = { p: false, c: false }; state.doubleRiichi = { p: false, c: false };
+        state.riichiBroken = { p: false, c: false };
+        state.riichiFuriten = { p: false, c: false };
+        state.tempFuriten = { p: false, c: false }; state.pendingRiichiDiscard = false;
+        state.pendingChi = null; state.pendingChankan = null; state.drawnActive = false;
+        state.ippatsu = { p: false, c: false }; state.tenhouEligible = { p: true, c: true };
+        state.claimOptions = null; state.selectedIdx = -1;
+        const rounds = getRounds();
+        state.logs = [`${getModeLabel()} ${rounds[state.roundIdx]} 開始（赤ドラ${state.akaDora ? "あり" : "なし"}）`];
+        startTurn(state.oya);
+      }
+
+      function startMatch() {
+        state.roundIdx = 0; state.oya = "p"; state.honba = 0; state.kyotaku = 0;
+        state.scores = { p: 25000, c: 25000 };
+        document.getElementById("modal").classList.remove("show");
+        initRound();
+      }
+
+      function openStartMenu() {
+        state.phase = "idle"; state.roundSeq += 1;
+        const modal = document.getElementById("modal");
+        const card = document.getElementById("modalCard");
+        card.innerHTML = `
+          <h1>レトロ麻雀</h1>
+          <p style="font-size:13px;color:#cbd5e1;margin:6px 0 10px;">対局ルールを選択して開始してください</p>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <div class="rule-label">戦型</div>
+              <div class="seg-group" id="modeSelect">
+                <button class="seg-btn ${state.mode === "hanchan" ? "active" : ""}" type="button" data-mode="hanchan">半荘（東1〜南4）</button>
+                <button class="seg-btn ${state.mode === "tonpuu" ? "active" : ""}" type="button" data-mode="tonpuu">東風戦（東1〜東4）</button>
+              </div>
+            </div>
+            <div class="rule-box">
+              <div class="rule-label">赤ドラ（赤5萬・赤5筒・赤5索）</div>
+              <div class="seg-group" id="akaSelect">
+                <button class="seg-btn ${state.akaDora ? "active" : ""}" type="button" data-aka="on">あり</button>
+                <button class="seg-btn ${!state.akaDora ? "active" : ""}" type="button" data-aka="off">なし</button>
+              </div>
+            </div>
+          </div>
+          <div class="yaku-list">
+            ・役満: 国士無双・天和・地和・大三元・四暗刻・清老頭・字一色・緑一色・四槓子・九蓮宝燈・小四喜・大四喜<br />
+            ・高打点: 二盃口・純全帯幺九・混全帯幺九・清一色・混一色・混老頭・三色同刻・三槓子・三色同順・一気通貫・対々和・三暗刻・小三元<br />
+            ・基本役: ダブル立直・立直・一発・門前清自摸・断幺九・平和・一盃口・場風/自風役牌・嶺上開花・槍槓・海底/河底・赤ドラ
+          </div>
+          <button class="btn btn-primary" id="startBtn" type="button" style="font-size:16px;padding:10px 26px;">対局開始</button>
+        `;
+        bindMenuEvents();
+        modal.classList.add("show");
+        render();
+      }
+
+      function bindMenuEvents() {
+        document.querySelectorAll("#modeSelect .seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.mode = btn.dataset.mode;
+            document.querySelectorAll("#modeSelect .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          });
+        });
+        document.querySelectorAll("#akaSelect .seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.akaDora = btn.dataset.aka === "on";
+            document.querySelectorAll("#akaSelect .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          });
+        });
+        document.getElementById("startBtn").addEventListener("click", startMatch);
+      }
+
+      function updateZoomButtonLabel() {
+        const btn = document.getElementById("zoomResetBtn");
+        if (!btn) return;
+        const scale = window.visualViewport ? window.visualViewport.scale : 1;
+        const pct = Math.round(scale * 100);
+        btn.textContent = pct === 100 ? "100%" : `${pct}%`;
+      }
+
+      function resetZoom() {
+        const meta = document.querySelector('meta[name="viewport"]');
+        window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+        if (meta) {
+          const orig = meta.getAttribute("content");
+          meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover");
+          setTimeout(() => { meta.setAttribute("content", orig); window.scrollTo(0, 0); updateZoomButtonLabel(); render(); }, 120);
+        }
+        playSE("select");
+        pushLog("表示倍率を100%へリセットしました（端末仕様で戻らない場合はピンチインで調整）");
+        render();
+      }
+
+      bindMenuEvents();
+      document.getElementById("zoomResetBtn").addEventListener("click", resetZoom);
+      document.getElementById("newGameBtn").addEventListener("click", openStartMenu);
+      document.getElementById("autoWinBtn").addEventListener("click", (e) => {
+        state.autoWinOnRiichi = !state.autoWinOnRiichi;
+        e.currentTarget.textContent = state.autoWinOnRiichi ? "自動和了 ON" : "自動和了 OFF";
+      });
+      document.getElementById("soundBtn").addEventListener("click", (e) => {
+        state.soundOn = !state.soundOn;
+        e.currentTarget.textContent = state.soundOn ? "♪ ON" : "♪ OFF";
+      });
+
+      const handleViewportChange = () => {
+        updateZoomButtonLabel();
+        render();
+      };
+      window.addEventListener("resize", handleViewportChange);
+      window.addEventListener("orientationchange", () => setTimeout(handleViewportChange, 120));
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", updateZoomButtonLabel);
+        window.visualViewport.addEventListener("scroll", updateZoomButtonLabel);
+      }
+
+      preloadTileImages();
+      updateZoomButtonLabel();
+      render();
+    })();
+  </script>
+</body>
+</html>
